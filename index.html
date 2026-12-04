@@ -1,6 +1,2700 @@
 <!DOCTYPE html>
 <html lang="vi"><!DOCTYPE html>
-<html lang="vi">
+<html lang="vi"><!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lexicon — Hệ thống Học tập & Ôn thi Dẫn luận Ngôn ngữ học</title>
+
+  <!-- Google Fonts: UnifrakturMaguntia, Playfair Display, Cormorant Garamond, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            gothic: ['"UnifrakturMaguntia"', 'serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              pink: '#FF7EB6',
+              rose: '#F43F5E',
+              gold: '#D4AF37',
+              violet: '#A855F7',
+              cyan: '#22D3EE',
+              emerald: '#10B981',
+              ink: '#0B0B10',
+              surface: '#13131C',
+              card: '#191926',
+              border: '#2B2B3F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #F7F5F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --text-main: #16161D;
+      --text-muted: #525266;
+      --border-main: #DCD6CC;
+      --accent-pink: #D92672;
+      --accent-gold: #B08716;
+    }
+    html.dark {
+      --bg-page: #0B0B10;
+      --bg-card: #14141F;
+      --bg-subtle: #1D1D2C;
+      --text-main: #F3F2F8;
+      --text-muted: #A1A1B5;
+      --border-main: #2A2A3D;
+      --accent-pink: #FF7EB6;
+      --accent-gold: #E5C158;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .academia-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .academia-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+    }
+
+    .text-muted-theme {
+      color: var(--text-muted);
+    }
+
+    .border-theme {
+      border-color: var(--border-main);
+    }
+
+    .font-logo-gothic {
+      font-family: 'UnifrakturMaguntia', serif;
+      letter-spacing: 0.03em;
+    }
+
+    .font-heading-serif {
+      font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: #4B4B66; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF7EB6; }
+
+    /* Flashcard 3D Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Vocal Tract Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .vocal-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 1.4s infinite ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-500/30 selection:text-pink-300">
+
+  <!-- TOP NAVIGATION BAR (SINGLE CLEAN HEADER) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-theme bg-white/85 dark:bg-[#0B0B10]/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('curriculum')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF7EB6]/20 to-purple-600/20 border border-[#FF7EB6]/40 flex items-center justify-center shadow-sm">
+          <span class="font-logo-gothic text-2xl text-[#FF7EB6]">L</span>
+        </div>
+        <div>
+          <h1 class="font-logo-gothic text-2xl sm:text-3xl leading-none text-[#FF7EB6] drop-shadow-[0_1px_8px_rgba(255,126,182,0.28)]">
+            The Lexicon
+          </h1>
+          <p class="text-[11px] uppercase tracking-widest text-muted-theme font-medium mt-0.5">
+            Dẫn luận Ngôn ngữ học • Introduction to Linguistics
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Concept Search -->
+      <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 absolute left-3.5 text-muted-theme pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Tìm thuật ngữ: Allomorph, X-bar, CP, Signifier, Predicate, Grice..."
+            class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl academia-subtle focus:outline-none focus:ring-2 focus:ring-[#FF7EB6]"
+            oninput="handleGlobalSearch(this.value)"
+            onfocus="handleGlobalSearch(this.value)"
+          />
+          <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 text-xs text-muted-theme hover:text-[#FF7EB6] px-1">✕</button>
+        </div>
+        <!-- Search Dropdown Results -->
+        <div id="globalSearchResults" class="hidden absolute left-0 right-0 mt-2 rounded-2xl academia-card shadow-2xl max-h-96 overflow-y-auto z-50 divide-y border-theme"></div>
+      </div>
+
+      <!-- XP Badge & Theme Toggle -->
+      <div class="flex items-center gap-2.5 order-2 md:order-3">
+        <div class="px-3 py-1.5 rounded-xl academia-subtle flex items-center gap-1.5 text-xs font-semibold" title="Điểm kinh nghiệm tích lũy qua Minigames & Thi thử">
+          <span class="text-amber-400">✦</span>
+          <span id="headerXpDisplay">0 XP</span>
+        </div>
+
+        <button
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          class="p-2.5 rounded-xl academia-subtle hover:border-[#FF7EB6] transition flex items-center gap-1.5 text-xs font-medium"
+          aria-label="Chuyển đổi giao diện Sáng / Tối"
+          title="Chuyển đổi Dark Mode / Light Mode"
+        >
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6-MODULE NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 pb-2.5 pt-1 min-w-max">
+        <button data-tab="curriculum" onclick="switchTab('curriculum')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>📚</span> <span>1. Giáo trình 6 Chương</span>
+        </button>
+        <button data-tab="phonetics" onclick="switchTab('phonetics')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>🎙️</span> <span>2. Phòng Lab Ngữ âm & IPA</span>
+        </button>
+        <button data-tab="morphsyntax" onclick="switchTab('morphsyntax')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>🌿</span> <span>3. Hình thái & Cây Cú pháp</span>
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>🃏</span> <span>4. Flashcards (50+ Thẻ)</span>
+        </button>
+        <button data-tab="minigames" onclick="switchTab('minigames')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>🎮</span> <span>5. Đấu trường Minigames</span>
+        </button>
+        <button data-tab="exam" onclick="switchTab('exam')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>🏛️</span> <span>6. Phòng Thi Thử (10 Đề)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- NOTIFICATION TOAST (REPLACES ALERT) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl academia-card border-[#FF7EB6] shadow-2xl px-4 py-3 text-sm flex items-center gap-3">
+    <span id="toastIcon" class="text-lg">✨</span>
+    <span id="toastText" class="font-medium"></span>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: GIÁO TRÌNH 6 CHƯƠNG SONG NGỮ ANH - VIỆT                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-curriculum" class="tab-panel space-y-6">
+      <!-- Chapter Selector Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="chapterSelectorGrid"></div>
+
+      <!-- Single Active Chapter View (No Duplicate Header) -->
+      <div id="chapterContentContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: PHÒNG LAB NGỮ ÂM & VIDEO IPA (2-COLUMN INTERACTIVE)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-phonetics" class="tab-panel hidden space-y-6">
+      <div class="academia-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-theme pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#FF7EB6]">Chapter II • Phonetics & Phonology Lab</span>
+            <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-1">Phòng Thí Nghiệm 44 Âm Vị IPA & Mô Phỏng Bộ Máy Phát Âm</h2>
+            <p class="text-xs sm:text-sm text-muted-theme mt-1">Chọn bất kỳ âm vị nào trong 24 phụ âm hoặc 20 nguyên âm để quan sát vị trí cấu âm chuyển động, nghe phát âm chuẩn và mở video hướng dẫn khẩu hình.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playWordSequence('/kæt/', ['k','æ','t'], 'cat')" class="px-3 py-1.5 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs font-mono">▶ Mẫu: cat /kæt/</button>
+            <button onclick="playWordSequence('/sɪŋ/', ['s','ɪ','ŋ'], 'sing')" class="px-3 py-1.5 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs font-mono">▶ Mẫu: sing /sɪŋ/</button>
+            <button onclick="playWordSequence('/ʃiːp/', ['ʃ','iː','p'], 'sheep')" class="px-3 py-1.5 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs font-mono">▶ Mẫu: sheep /ʃiːp/</button>
+          </div>
+        </div>
+
+        <!-- 2-Column Layout: Left = 44 IPA Chart | Right = Vocal Tract & Video -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <!-- Left Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-[#FF7EB6]">24 Phụ âm (Consonants)</h3>
+                <span class="text-xs text-muted-theme">Tím = Hữu thanh (Voiced) • Xám = Vô thanh (Voiceless)</span>
+              </div>
+              <div id="consonantsGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">20 Nguyên âm (12 Monophthongs & 8 Diphthongs)</h3>
+                <span class="text-xs text-muted-theme">Vị trí lưỡi & Độ tròn môi</span>
+              </div>
+              <div id="vowelsGrid" class="grid grid-cols-4 sm:grid-cols-5 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Interactive Vocal Tract SVG + Detail Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="academia-subtle rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span id="ipaActiveType" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#FF7EB6]/15 text-[#FF7EB6]">Consonant</span>
+                  <h3 id="ipaActiveSymbol" class="font-mono text-3xl sm:text-4xl font-bold mt-1 text-[#FF7EB6]">/ŋ/</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-muted-theme">Từ mẫu chuẩn</div>
+                  <div id="ipaActiveWord" class="font-mono text-lg font-bold">sing /sɪŋ/</div>
+                </div>
+              </div>
+
+              <!-- Animated Sagittal Vocal Tract SVG -->
+              <div class="relative rounded-xl bg-[#0E0E17] border border-slate-800 p-3 flex flex-col items-center">
+                <div id="sequenceBanner" class="text-[11px] font-mono text-cyan-300 h-4 mb-1"></div>
+                <svg viewBox="0 0 320 230" class="w-full max-w-[310px] h-auto">
+                  <!-- Head Silhouette & Nasal Cavity -->
+                  <path d="M 75,35 C 145,15 245,35 265,105 C 275,145 265,195 245,220 L 145,220 L 145,175 C 115,175 85,172 68,162 L 62,145 L 78,136 L 60,124 C 65,105 55,95 45,88 C 42,83 56,70 66,55 Z" fill="#1C1C2E" stroke="#475569" stroke-width="2"/>
+                  <!-- Nasal Passage -->
+                  <path d="M 65,86 Q 135,62 195,92 Q 190,108 155,102 Q 110,92 65,94 Z" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+                  <text x="122" y="78" fill="#94A3B8" font-size="9" font-family="monospace">Nasal Cavity</text>
+
+                  <!-- Hard & Soft Palate (Velum) -->
+                  <path d="M 76,115 Q 115,96 155,104" fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+                  <path id="svgVelum" d="M 155,104 Q 182,110 192,126" fill="none" stroke="#C084FC" stroke-width="3.5" stroke-linecap="round"/>
+                  <text x="108" y="96" fill="#F9A8D4" font-size="8" font-family="monospace">Palate</text>
+                  <text x="172" y="102" fill="#D8B4FE" font-size="8" font-family="monospace">Velum</text>
+
+                  <!-- Alveolar Ridge & Teeth -->
+                  <circle cx="80" cy="117" r="4" fill="#FBBF24"/>
+                  <rect x="68" y="116" width="5" height="9" rx="1" fill="#F8FAFC"/>
+                  <rect x="68" y="142" width="5" height="8" rx="1" fill="#F8FAFC"/>
+
+                  <!-- Lips -->
+                  <ellipse id="svgUpperLip" cx="62" cy="120" rx="5" ry="4" fill="#FB7185"/>
+                  <ellipse id="svgLowerLip" cx="62" cy="144" rx="5" ry="4" fill="#FB7185"/>
+
+                  <!-- Dynamic Tongue Body -->
+                  <path id="svgTongue" d="M 85,158 Q 125,132 168,142 Q 185,155 182,185 L 145,185 Q 115,172 85,158 Z" fill="#E11D48" fill-opacity="0.78" stroke="#FDA4AF" stroke-width="2"/>
+                  <text x="124" y="160" fill="#FFE4E6" font-size="9" font-family="monospace" font-weight="bold">Tongue</text>
+
+                  <!-- Pharynx & Glottis / Vocal Folds -->
+                  <path d="M 192,126 L 195,215" stroke="#475569" stroke-width="2" stroke-dasharray="3 3"/>
+                  <rect id="svgGlottis" x="176" y="192" width="22" height="7" rx="3" fill="#22D3EE"/>
+                  <text x="130" y="206" fill="#67E8F9" font-size="8.5" font-family="monospace">Vocal Folds</text>
+
+                  <!-- Active Articulation Target Pulse -->
+                  <circle id="svgPulseOuter" cx="165" cy="112" r="11" fill="none" stroke="#FF7EB6" stroke-width="2" class="vocal-pulse"/>
+                  <circle id="svgTargetDot" cx="165" cy="112" r="5" fill="#FF7EB6"/>
+                </svg>
+              </div>
+
+              <!-- Phonetic Description & Action Links -->
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between py-1 border-b border-theme">
+                  <span class="text-muted-theme">Mô tả cấu âm (Features):</span>
+                  <span id="ipaActiveDesc" class="font-semibold text-right">Voiced Velar Nasal</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-theme">
+                  <span class="text-muted-theme">Hướng dẫn khẩu hình:</span>
+                  <span id="ipaActiveTip" class="text-right max-w-[65%]">Nâng cuống lưỡi chạm ngạc mềm (velum), hạ ngạc mềm cho luồng hơi thoát qua mũi.</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="speakCurrentPhoneme()" class="px-3 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 font-bold text-xs hover:opacity-90 transition flex items-center justify-center gap-1">
+                  <span>🔊</span> <span>Phát âm</span>
+                </button>
+                <a id="cambridgeLink" href="https://dictionary.cambridge.org/dictionary/english/sing" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl academia-card hover:border-cyan-400 font-semibold text-xs text-center flex items-center justify-center gap-1">
+                  <span>📖</span> <span>Cambridge</span>
+                </a>
+                <a id="youtubeIpaLink" href="https://www.youtube.com/results?search_query=english+pronunciation+velar+nasal+sing+ipa" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl academia-card hover:border-rose-500 font-semibold text-xs text-center flex items-center justify-center gap-1">
+                  <span>▶️</span> <span>Video IPA</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Tables: 7 Places of Articulation & Vowel Criteria -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="academia-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-heading-serif text-xl font-bold mb-1">Bảng 7 Vị trí Cấu âm (Places of Articulation)</h3>
+          <p class="text-xs text-muted-theme mb-3">Trọng tâm đề thi trắc nghiệm: Nhận diện vị trí cấu âm của từng phụ âm tiếng Anh.</p>
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-theme text-[#FF7EB6]">
+                <th class="py-2 pr-2">Vị trí (Place)</th>
+                <th class="py-2 px-2">Bộ phận cấu âm</th>
+                <th class="py-2 pl-2">Âm vị tiêu biểu</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y border-theme">
+              <tr><td class="py-2 font-semibold">1. Bilabial (Môi-môi)</td><td class="py-2 text-muted-theme">Hai môi khép lại</td><td class="py-2 font-mono">/p, b, m, w/</td></tr>
+              <tr><td class="py-2 font-semibold">2. Labiodental (Môi-răng)</td><td class="py-2 text-muted-theme">Môi dưới + Răng trên</td><td class="py-2 font-mono">/f, v/</td></tr>
+              <tr><td class="py-2 font-semibold">3. Interdental (Giữa răng)</td><td class="py-2 text-muted-theme">Đầu lưỡi đặt giữa hai hàm răng</td><td class="py-2 font-mono">/θ, ð/</td></tr>
+              <tr><td class="py-2 font-semibold">4. Alveolar (Lợi)</td><td class="py-2 text-muted-theme">Đầu lưỡi chạm lợi sau răng trên</td><td class="py-2 font-mono">/t, d, n, s, z, l, r/</td></tr>
+              <tr><td class="py-2 font-semibold">5. Palato-alveolar / Palatal</td><td class="py-2 text-muted-theme">Mặt lưỡi nâng lên ngạc cứng</td><td class="py-2 font-mono">/ʃ, ʒ, tʃ, dʒ, j/</td></tr>
+              <tr class="bg-[#FF7EB6]/10"><td class="py-2 font-bold text-[#FF7EB6]">6. Velar (Ngạc mềm)</td><td class="py-2">Cuống lưỡi chạm ngạc mềm (Velum)</td><td class="py-2 font-mono font-bold">/k, g, ŋ/ (velar nasal)</td></tr>
+              <tr><td class="py-2 font-semibold">7. Glottal (Thanh hầu)</td><td class="py-2 text-muted-theme">Luồng hơi đi qua khe thanh môn</td><td class="py-2 font-mono">/h, ʔ/</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="academia-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-heading-serif text-xl font-bold mb-1">Bảng 4 Tiêu chí Phân loại Nguyên âm (Vowels)</h3>
+          <p class="text-xs text-muted-theme mb-3">Mọi nguyên âm tiếng Anh đều là âm hữu thanh (Voiced) và phân biệt qua 4 tiêu chí:</p>
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-theme text-amber-400">
+                <th class="py-2 pr-2">Tiêu chí</th>
+                <th class="py-2 px-2">Phân loại</th>
+                <th class="py-2 pl-2">Ví dụ IPA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y border-theme">
+              <tr><td class="py-2 font-semibold">1. Tongue Height (Độ cao lưỡi)</td><td class="py-2 text-muted-theme">High (Close) / Mid / Low (Open)</td><td class="py-2 font-mono">High: /iː, uː/ • Low: /æ, ɑː/</td></tr>
+              <tr><td class="py-2 font-semibold">2. Tongue Backness (Độ trước-sau)</td><td class="py-2 text-muted-theme">Front / Central / Back</td><td class="py-2 font-mono">Front: /iː, e, æ/ • Back: /uː, ɔː/</td></tr>
+              <tr><td class="py-2 font-semibold">3. Lip Rounding (Độ tròn môi)</td><td class="py-2 text-muted-theme">Rounded (Tròn) vs Unrounded (Dẹt)</td><td class="py-2 font-mono">Rounded: /uː, ʊ, ɔː, ɒ/</td></tr>
+              <tr><td class="py-2 font-semibold">4. Tenseness (Độ căng cơ)</td><td class="py-2 text-muted-theme">Tense (Căng/Dài) vs Lax (Lỏng/Ngắn)</td><td class="py-2 font-mono">Tense: /iː, uː/ • Lax: /ɪ, ʊ, ə/</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: BỘ TÁCH HÌNH VỊ 3 TẦNG & TRÌNH VẼ CÂY CÚ PHÁP (CP -> C S)       -->
+    <!-- ===================================================================== -->
+    <section id="tab-morphsyntax" class="tab-panel hidden space-y-8">
+
+      <!-- PART A: 3-TIER MORPHEME ANALYZER -->
+      <div class="academia-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-theme pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#FF7EB6]">Unit 3 • Hierarchical Word Structure Analyzer</span>
+            <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-1">Bộ Tách Hình Vị 3 Tầng & Vẽ Cây Cấu Trúc Từ</h2>
+            <p class="text-xs sm:text-sm text-muted-theme mt-1">Tích hợp trọn bộ từ bài tập bài giảng cô Nhung. Hỗ trợ xem sơ đồ cây tầng bậc, phân tích từng hình vị, kiểm tra 4 tiêu chí đề thi và chế độ Tự thử sức.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="morphStudyModeBtn" onclick="setMorphMode('study')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FF7EB6] text-slate-950">📖 Chế độ Phân tích</button>
+            <button id="morphQuizModeBtn" onclick="setMorphMode('quiz')" class="px-3.5 py-2 rounded-xl text-xs font-bold academia-subtle">🎯 Tự thử sức</button>
+          </div>
+        </div>
+
+        <!-- Input & Quick Lecture Word Bank -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="morphemeWordInput"
+              type="text"
+              value="unenlivened"
+              placeholder="Nhập từ tiếng Anh (vd: unenlivened, Endearment, befriended, fertilizer, unsystematically, unlockable...)"
+              class="flex-1 px-4 py-2.5 rounded-xl academia-subtle font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#FF7EB6]"
+              onkeydown="if(event.key==='Enter') analyzeMorphemeWord()"
+            />
+            <button onclick="analyzeMorphemeWord()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF7EB6] to-purple-500 text-slate-950 font-bold text-sm hover:opacity-95 transition">
+              Phân tích Hình vị
+            </button>
+          </div>
+
+          <!-- Lecture Preset Pills -->
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-muted-theme font-semibold mb-1.5">Kho từ bài tập chuẩn bài giảng cô Nhung (Nhấn để phân tích):</div>
+            <div id="lectureMorphemePresets" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Quiz Bar (Shown only in Quiz Mode) -->
+        <div id="morphQuizPanel" class="hidden academia-subtle rounded-2xl p-4 border-[#FF7EB6]/50 space-y-3">
+          <div class="text-sm font-bold text-[#FF7EB6]">🎯 Thử thách tự phân tích từ: <span id="morphQuizTarget" class="font-mono text-lg underline"></span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-muted-theme mb-1">1. Tổng số hình vị (Morphemes):</label>
+              <input id="quizMorphCount" type="number" min="1" max="10" placeholder="VD: 5" class="w-full px-3 py-2 rounded-xl academia-card text-sm font-mono"/>
+            </div>
+            <div>
+              <label class="block text-xs text-muted-theme mb-1">2. Gốc từ (Root):</label>
+              <input id="quizMorphRoot" type="text" placeholder="VD: live" class="w-full px-3 py-2 rounded-xl academia-card text-sm font-mono"/>
+            </div>
+            <div>
+              <label class="block text-xs text-muted-theme mb-1">3. Từ loại cuối cùng (Final POS):</label>
+              <select id="quizMorphPos" class="w-full px-3 py-2 rounded-xl academia-card text-sm">
+                <option value="">-- Chọn từ loại --</option>
+                <option value="Noun">Noun (Danh từ)</option>
+                <option value="Verb">Verb (Động từ)</option>
+                <option value="Adjective">Adjective (Tính từ)</option>
+                <option value="Adverb">Adverb (Trạng từ)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="checkMorphemeQuiz()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Kiểm tra đáp án</button>
+            <span id="morphQuizFeedback" class="text-xs font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- 3-Tier Output Grid -->
+        <div id="morphemeAnalysisOutput" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+      </div>
+
+      <!-- PART B: DYNAMIC SYNTAX TREE BUILDER (WITH CP -> C S SUPPORT) -->
+      <div class="academia-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="border-b border-theme pb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Unit 4 • Phrase Structure Rules & CP Recursion</span>
+          <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-1">Trình Vẽ Sơ Đồ Cây Cú Pháp Động (Syntax Tree Generator)</h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-1">Hỗ trợ đầy đủ cả câu đơn (<code class="font-mono text-[#FF7EB6]">S → NP VP</code>), ngữ giới từ (<code class="font-mono text-[#FF7EB6]">PP → P NP</code>) và câu phức có mệnh đề nhúng (<code class="font-mono text-cyan-400">VP → V CP</code>, <code class="font-mono text-cyan-400">CP → C S</code>). Cho phép chỉnh sửa thủ công từ loại từng từ trước khi vẽ.</p>
+        </div>
+
+        <!-- Sentence Input + Lecture Homework Presets -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="syntaxSentenceInput"
+              type="text"
+              value="The little boy said that his mother bought a new car"
+              placeholder="Nhập câu tiếng Anh..."
+              class="flex-1 px-4 py-2.5 rounded-xl academia-subtle font-mono text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              oninput="tokenizeSyntaxSentence()"
+            />
+            <button onclick="renderSyntaxTree()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold text-sm hover:opacity-95 transition">
+              Vẽ Cây Cú Pháp
+            </button>
+          </div>
+
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-muted-theme font-semibold mb-1.5">Câu mẫu kinh điển & Bài tập về nhà của cô Nhung:</div>
+            <div id="syntaxPresetsContainer" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Token POS Tag Editor -->
+        <div class="academia-subtle rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-muted-theme">Bước 1: Kiểm tra / Khóa từ loại từng từ (POS Tags)</span>
+            <div id="ppAttachmentToggleBox" class="hidden flex items-center gap-2 text-xs">
+              <span class="text-amber-400 font-semibold">Cấu trúc mơ hồ PP:</span>
+              <button onclick="setAmbiguityMode('vp')" id="ambVpBtn" class="px-2.5 py-1 rounded-lg bg-[#FF7EB6] text-slate-950 font-bold">1. PP bổ nghĩa Động từ (VP)</button>
+              <button onclick="setAmbiguityMode('np')" id="ambNpBtn" class="px-2.5 py-1 rounded-lg academia-card font-semibold">2. PP bổ nghĩa Danh từ (NP)</button>
+            </div>
+          </div>
+          <div id="tokenTagEditor" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- SVG Tree Canvas + Phrase Structure Rules Extracted -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-9 rounded-2xl bg-[#0D0D15] border border-slate-800 p-4 overflow-x-auto flex flex-col items-center justify-center min-h-[340px]">
+            <svg id="syntaxTreeSvg" class="w-full h-auto"></svg>
+          </div>
+          <div class="lg:col-span-3 academia-subtle rounded-2xl p-4 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400">Quy tắc cấu trúc ngữ đoạn (PSR)</h4>
+            <ul id="extractedPsrList" class="space-y-1.5 font-mono text-xs"></ul>
+            <div class="pt-2 border-t border-theme text-[11px] text-muted-theme space-y-1">
+              <p>• <strong>Subject:</strong> NP bị nút <code class="text-[#FF7EB6]">S</code> thống trị trực tiếp (immediately dominated).</p>
+              <p>• <strong>Direct Object:</strong> NP bị nút <code class="text-cyan-400">V</code> / <code class="text-cyan-400">VP</code> thống trị trực tiếp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: BỘ 50+ FLASHCARDS HỌC THUẬT (4 CHẾ ĐỘ HỌC)                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-6">
+      <div class="academia-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-theme pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Spaced Repetition & Active Recall</span>
+            <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-1">Kho 52 Flashcards Trọng Tâm 6 Chương</h2>
+            <p class="text-xs sm:text-sm text-muted-theme mt-1">Bao quát toàn bộ định nghĩa, quy tắc Allomorph, quy tắc từ loại Compound, cấu trúc X-bar, CP, Theta Roles và Grice's Maxims.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="fcChapterFilter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl academia-subtle text-xs font-semibold">
+              <option value="all">Tất cả 6 Chương (52 thẻ)</option>
+              <option value="1">Ch. I: What is Language? / Bản chất Ngôn ngữ</option>
+              <option value="2">Ch. II: Phonetics & Phonology / Ngữ âm & Âm vị</option>
+              <option value="3">Ch. III: Morphology / Hình thái học</option>
+              <option value="4">Ch. IV: Syntax / Cú pháp học</option>
+              <option value="5">Ch. V: Semantics / Ngữ nghĩa học</option>
+              <option value="6">Ch. VI: Pragmatics / Ngữ dụng học</option>
+            </select>
+            <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs font-semibold">🔀 Xáo trộn</button>
+          </div>
+        </div>
+
+        <!-- 4 Study Modes -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setFlashcardMode('flip')" id="fcMode-flip" class="fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF7EB6] text-slate-950">1. Lật thẻ 3D (Flip)</button>
+          <button onclick="setFlashcardMode('quiz')" id="fcMode-quiz" class="fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold academia-subtle">2. Trắc nghiệm nhanh</button>
+          <button onclick="setFlashcardMode('type')" id="fcMode-type" class="fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold academia-subtle">3. Gõ thuật ngữ</button>
+          <button onclick="setFlashcardMode('list')" id="fcMode-list" class="fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold academia-subtle">4. Danh sách ôn tập</button>
+        </div>
+
+        <!-- Dynamic Flashcard Stage -->
+        <div id="flashcardStage"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: ĐẤU TRƯỜNG 3 MINIGAMES TÍCH LŨY XP                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-minigames" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="selectMinigame('allomorph')" id="mgTab-allomorph" class="academia-card rounded-2xl p-4 text-left border-2 border-[#FF7EB6] transition">
+          <div class="text-xs font-mono text-[#FF7EB6]">GAME 01 • MORPHOPHONEMICS</div>
+          <div class="font-heading-serif text-lg font-bold mt-1">Thử Thách Biến Thể Hình Vị</div>
+          <p class="text-xs text-muted-theme mt-1">Chọn đúng biến thể số nhiều [-s], [-z], [-əz] và tiền tố {in-}, {con-} (+15 XP/câu).</p>
+        </button>
+        <button onclick="selectMinigame('compound')" id="mgTab-compound" class="academia-card rounded-2xl p-4 text-left border border-theme transition">
+          <div class="text-xs font-mono text-cyan-400">GAME 02 • WORD FORMATION</div>
+          <div class="font-heading-serif text-lg font-bold mt-1">Đấu Trường Từ Ghép & Phương Thức Tạo Từ</div>
+          <p class="text-xs text-muted-theme mt-1">Xác định từ loại Compound (Head-final & ngoại lệ giới từ) và phương thức tạo từ (+15 XP/câu).</p>
+        </button>
+        <button onclick="selectMinigame('syntaxprag')" id="mgTab-syntaxprag" class="academia-card rounded-2xl p-4 text-left border border-theme transition">
+          <div class="text-xs font-mono text-amber-400">GAME 03 • SYNTAX & PRAGMATICS</div>
+          <div class="font-heading-serif text-lg font-bold mt-1">Bậc Thầy Cấu Trúc & Phương Châm Hội Thoại</div>
+          <p class="text-xs text-muted-theme mt-1">Phân biệt Head/Complement/Specifier, Theta Roles và Grice's Maxims (+20 XP/câu).</p>
+        </button>
+      </div>
+
+      <div id="minigameArena" class="academia-card rounded-2xl p-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: PHÒNG THI THỬ CHUẨN 3 BƯỚC (10 ĐỀ THI)                         -->
+    <!-- ===================================================================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-6">
+      <div id="examContainer" class="academia-card rounded-2xl p-5 sm:p-6"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-theme py-5 text-center text-xs text-muted-theme">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong class="font-logo-gothic text-base text-[#FF7EB6]">The Lexicon</strong> — Tài liệu học tập & ôn thi học phần Dẫn luận Ngôn ngữ học</span>
+      <span>Tích hợp đầy đủ bài giảng Morphology & Syntax • Chúc bạn đạt điểm A+</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DATA & INTERACTIVE ENGINES                                   -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE & THEME MANAGEMENT
+    // -------------------------------------------------------------------------
+    const state = {
+      activeTab: 'curriculum',
+      activeChapter: 3, // Default open Chapter 3 or 1; let's start at Chapter 1
+      xp: parseInt(localStorage.getItem('lexicon_xp') || '0', 10),
+      currentPhoneme: null,
+      morphMode: 'study',
+      currentMorphWord: 'unenlivened',
+      syntaxTokens: [],
+      ambiguityMode: 'vp',
+      fcFilter: 'all',
+      fcMode: 'flip',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcList: [],
+      activeMinigame: 'allomorph',
+      mgScore: 0,
+      mgIndex: 0,
+      examStep: 'select', // select | running | result
+      selectedExamId: 1,
+      examAnswers: {},
+      examTimerSec: 900,
+      examInterval: null
+    };
+    state.activeChapter = 1;
+
+    function addXp(amount, reason) {
+      state.xp += amount;
+      localStorage.setItem('lexicon_xp', String(state.xp));
+      document.getElementById('headerXpDisplay').textContent = `${state.xp} XP`;
+      showToast(`+${amount} XP — ${reason}`, '✦');
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#FF7EB6] text-slate-950 shadow-sm'
+          : 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 academia-subtle hover:border-[#FF7EB6]';
+      });
+
+      if (tabName === 'morphsyntax') {
+        analyzeMorphemeWord();
+        tokenizeSyntaxSentence();
+      } else if (tabName === 'flashcards') {
+        renderFlashcards();
+      } else if (tabName === 'minigames') {
+        renderMinigame();
+      } else if (tabName === 'exam') {
+        renderExamModule();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. CURRICULUM DATA (6 BILINGUAL CHAPTERS - COMPLETE LECTURE COVERAGE)
+    // -------------------------------------------------------------------------
+    const CHAPTERS = [
+      {
+        id: 1,
+        num: 'Chương I',
+        enTitle: 'What is Language?',
+        viTitle: 'Bản chất của Ngôn ngữ',
+        accent: '#FF7EB6',
+        summary: 'Khám phá bản chất ký hiệu học của ngôn ngữ loài người, các đặc trưng thiết yếu phân biệt ngôn ngữ người với giao tiếp động vật, cùng sự phân biệt cốt lõi giữa Ngữ pháp miêu tả và Ngữ pháp quy phạm.',
+        blocks: [
+          {
+            title: '1. Ký hiệu Ngôn ngữ (The Linguistic Sign — Ferdinand de Saussure)',
+            badge: 'Nền tảng Ký hiệu học',
+            content: `
+              <p class="mb-3">Theo nhà ngôn ngữ học Thụy Sĩ <strong>Ferdinand de Saussure</strong>, mỗi từ là một <strong>ký hiệu ngôn ngữ (Linguistic Sign)</strong> gồm hai mặt gắn bó chặt chẽ như hai mặt của một tờ giấy:</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">Cái biểu đạt (Signifier / Signifiant)</div>
+                  <p class="text-xs sm:text-sm mt-1">Hình ảnh âm thanh (sound image) hoặc chuỗi chữ cái vật lý mà tai nghe/mắt thấy. Ví dụ: chuỗi âm <code class="font-mono">/triː/</code> hoặc chữ viết <em>"tree"</em>.</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-cyan-400">Cái được biểu đạt (Signified / Signifié)</div>
+                  <p class="text-xs sm:text-sm mt-1">Khái niệm tinh thần (mental concept) về thực vật có thân gỗ, cành và lá hiện lên trong tâm trí người nghe.</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm">
+                <strong>Tính võ đoán (Arbitrariness):</strong> Không có mối liên hệ tự nhiên hay tất yếu nào giữa <em>Signifier</em> và <em>Signified</em> (ngoại trừ một số ít từ tượng thanh <em>onomatopoeia</em> như <em>buzz, meow, splash</em>). Cùng một khái niệm nhưng tiếng Anh gọi là <em>dog</em>, tiếng Pháp là <em>chien</em>, tiếng Việt là <em>chó</em>.
+              </div>
+            `
+          },
+          {
+            title: '2. Các đặc trưng thiết yếu của Ngôn ngữ loài người (Design Features)',
+            badge: 'Trọng tâm Trắc nghiệm',
+            content: `
+              <ul class="space-y-2.5 text-xs sm:text-sm">
+                <li><strong>• Creativity / Productivity (Tính sáng tạo / Sản sinh):</strong> Người bản ngữ có thể tạo ra và thấu hiểu vô số câu hoàn toàn mới chưa từng nghe trước đó dựa trên tập hợp hữu hạn các quy tắc ngữ pháp.</li>
+                <li><strong>• Recursion (Tính đệ quy):</strong> Khả năng lồng ghép một cấu trúc ngữ pháp vào bên trong một cấu trúc cùng loại không giới hạn (ví dụ: <em>"This is the cat that chased the rat that ate the cheese that lay in the house..."</em>).</li>
+                <li><strong>• Displacement (Tính di chuyển / Vượt không-thời gian):</strong> Ngôn ngữ cho phép con người nói về quá khứ, tương lai, sự vật không hiện diện trước mắt hoặc thế giới giả tưởng (điều giao tiếp động vật không làm được).</li>
+                <li><strong>• Duality of Patterning (Tính hai bậc):</strong> Các đơn vị vô nghĩa ở bậc âm vị (phonemes như <code>/p/, /æ/, /t/</code>) kết hợp để tạo thành đơn vị có nghĩa ở bậc hình vị và từ (<em>pat, tap, apt</em>).</li>
+              </ul>
+            `
+          },
+          {
+            title: '3. Phân biệt các cặp khái niệm nền tảng (Chomsky & Saussure)',
+            badge: 'So sánh Đối chiếu',
+            content: `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-theme text-[#FF7EB6]">
+                      <th class="py-2 pr-3">Tiêu chí</th>
+                      <th class="py-2 px-3">Khái niệm 1</th>
+                      <th class="py-2 pl-3">Khái niệm 2</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y border-theme">
+                    <tr>
+                      <td class="py-2.5 font-semibold">Tri thức vs. Thực hành</td>
+                      <td class="py-2.5"><strong>Linguistic Competence (Ngữ năng):</strong> Tri thức ngữ pháp tiềm ẩn trong tâm trí người bản ngữ.</td>
+                      <td class="py-2.5"><strong>Linguistic Performance (Ngữ thi):</strong> Việc vận dụng thực tế khi nói/nghe (có thể bị vấp, ngập ngừng).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 font-semibold">Tiếp cận Ngữ pháp</td>
+                      <td class="py-2.5"><strong>Descriptive Grammar (Ngữ pháp miêu tả):</strong> Mô tả khách quan cách người bản ngữ thực sự nói (không phán xét đúng/sai đạo đức).</td>
+                      <td class="py-2.5"><strong>Prescriptive Grammar (Ngữ pháp quy phạm):</strong> Đặt ra chuẩn mực bắt buộc phải tuân theo (vd: cấm dùng <em>"ain't"</em> hay kết thúc câu bằng giới từ).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 font-semibold">Trục nghiên cứu</td>
+                      <td class="py-2.5"><strong>Synchronic (Đồng đại):</strong> Nghiên cứu ngôn ngữ tại một thời điểm xác định.</td>
+                      <td class="py-2.5"><strong>Diachronic (Lịch đại):</strong> Nghiên cứu sự biến đổi của ngôn ngữ qua các thời kỳ lịch sử.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 2,
+        num: 'Chương II',
+        enTitle: 'Phonetics & Phonology',
+        viTitle: 'Ngữ âm & Âm vị học',
+        accent: '#22D3EE',
+        summary: 'Phân biệt mặt vật lý của âm thanh (Phonetics) và hệ thống chức năng trừu tượng trong tâm trí (Phonology), cặp tối thiểu (Minimal Pairs), âm vị (Phonemes) và biến thể âm vị (Allophones).',
+        blocks: [
+          {
+            title: '1. Phonetics (Ngữ âm học) vs. Phonology (Âm vị học)',
+            badge: 'Khái niệm Cốt lõi',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-cyan-400">Phonetics (Ngữ âm học)</div>
+                  <p class="mt-1">Nghiên cứu đặc tính vật lý của âm thanh lời nói: cấu âm (<em>Articulatory</em>), âm học (<em>Acoustic</em>) và thính giác (<em>Auditory</em>). Ký hiệu đặt trong ngoặc vuông <code>[pʰ]</code>.</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">Phonology (Âm vị học)</div>
+                  <p class="mt-1">Nghiên cứu hệ thống và quy luật tổ chức âm thanh trong một ngôn ngữ cụ thể để khu biệt nghĩa. Ký hiệu đặt trong gạch chéo <code>/p/</code>.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '2. Phonemes (Âm vị), Allophones (Biến thể âm vị) & Minimal Pairs',
+            badge: 'Quy tắc Phân bố',
+            content: `
+              <ul class="space-y-2.5 text-xs sm:text-sm">
+                <li><strong>• Phoneme (Âm vị):</strong> Đơn vị âm thanh trừu tượng nhỏ nhất có chức năng <strong>khu biệt nghĩa</strong>. Thay đổi một âm vị sẽ tạo ra từ khác nghĩa.</li>
+                <li><strong>• Minimal Pair (Cặp tối thiểu):</strong> Hai từ khác nhau về nghĩa, có cùng số lượng âm và chỉ khác nhau đúng <strong>một âm vị ở cùng một vị trí</strong>. Ví dụ: <em>sip</em> <code>/sɪp/</code> vs. <em>zip</em> <code>/zɪp/</code>; <em>bat</em> <code>/bæt/</code> vs. <em>pat</em> <code>/pæt/</code>.</li>
+                <li><strong>• Allophones (Biến thể âm vị):</strong> Các cách phát âm thực tế khác nhau của cùng một âm vị tùy thuộc vào chu cảnh ngữ âm, <strong>không làm thay đổi nghĩa của từ</strong>. Ví dụ: âm vị <code>/p/</code> bật hơi <code>[pʰ]</code> ở đầu âm tiết nhấn trọng âm (<em>pin</em> <code>[pʰɪn]</code>) nhưng không bật hơi <code>[p]</code> sau <code>/s/</code> (<em>spin</em> <code>[spɪn]</code>) — phân bố bổ sung (<em>Complementary Distribution</em>).</li>
+              </ul>
+            `
+          },
+          {
+            title: '3. Quy tắc biến âm số nhiều (Phonological Plural Rule)',
+            badge: 'Liên kết Hình thái - Âm vị',
+            content: `
+              <p class="text-xs sm:text-sm mb-2">Hình vị số nhiều <code>{-s}</code> biến đổi cách phát âm dựa vào âm cuối của danh từ gốc:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-mono font-bold text-[#FF7EB6]">[-s] (Voiceless)</div>
+                  <p class="mt-1">Sau phụ âm vô thanh không xuýt (<code>/p, t, k, f, θ/</code>): <em>cats, books, lips</em>.</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-mono font-bold text-cyan-400">[-z] (Voiced)</div>
+                  <p class="mt-1">Sau nguyên âm hoặc phụ âm hữu thanh không xuýt (<code>/b, d, g, v, m, n, ŋ, l, r/</code>): <em>dogs, bees, songs</em>.</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-mono font-bold text-amber-400">[-əz] / [-ɪz] (Sibilants)</div>
+                  <p class="mt-1">Sau âm xuýt (<code>/s, z, ʃ, ʒ, tʃ, dʒ/</code>): <em>buses, dishes, judges</em>.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 3,
+        num: 'Chương III',
+        enTitle: 'Morphology',
+        viTitle: 'Hình thái học',
+        accent: '#A855F7',
+        summary: 'Trọn bộ kiến thức bài giảng Unit 3: Phân loại từ lớp mở/đóng, Hình vị tự do/ràng buộc, Gốc từ ràng buộc, Phụ tố phái sinh vs. 8 phụ tố biến hình, Quy tắc Allomorphs, Quy tắc từ loại Từ ghép (Compounds) và Cây cấu trúc tầng bậc.',
+        blocks: [
+          {
+            title: '1. Content Words (Open Class) vs. Function Words (Closed Class)',
+            badge: 'Bài giảng Unit 3',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">Content Words (Thực từ — Lớp mở / Open Class)</div>
+                  <p class="mt-1">Mang nghĩa từ vựng cốt lõi, dễ dàng tiếp nhận từ mới: <strong>Nouns</strong> (<em>girl, idea</em>), <strong>Verbs</strong> (<em>run, analyze</em>), <strong>Adjectives</strong> (<em>beautiful, happy</em>), <strong>Adverbs</strong> (<em>quickly, very</em>).</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-cyan-400">Function Words (Hư từ — Lớp đóng / Closed Class)</div>
+                  <p class="mt-1">Thể hiện quan hệ ngữ pháp, hầu như không thêm từ mới: <strong>Determiners/Articles</strong> (<em>the, a, this</em>), <strong>Prepositions</strong> (<em>in, on, of</em>), <strong>Conjunctions</strong> (<em>and, but, that</em>), <strong>Pronouns</strong> (<em>he, she</em>), <strong>Auxiliaries</strong> (<em>can, will, have</em>).</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '2. Morphemes, Bound Roots, Root vs. Stem & Thứ tự gắn Phụ tố',
+            badge: 'Trọng tâm Đề thi',
+            content: `
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li><strong>• Morpheme (Hình vị):</strong> Đơn vị nhỏ nhất mang nghĩa hoặc chức năng ngữ pháp (<em>minimal unit of meaning or grammatical function</em>).</li>
+                <li><strong>• Free vs. Bound Morphemes:</strong> Hình vị tự do đứng độc lập làm từ (<em>boy, gentle, teach</em>). Hình vị ràng buộc phải gắn vào hình vị khác (tiền tố <em>un-, re-</em>, hậu tố <em>-ness, -ed</em>).</li>
+                <li><strong>• Bound Roots (Gốc từ ràng buộc):</strong> Gốc từ mang nghĩa cốt lõi nhưng không thể đứng độc lập trong tiếng Anh hiện đại: <code>-ceive</code> (<em>receive, conceive, perceive</em>), <code>-mit</code> (<em>permit, submit, commit</em>), <code>-fer</code> (<em>refer, prefer</em>).</li>
+                <li><strong>• Root (Gốc từ) vs. Stem (Thân từ):</strong> <em>Root</em> là lõi không thể phân tích nhỏ hơn (<em>believe</em>). <em>Stem</em> là phần cơ sở để gắn thêm phụ tố tiếp theo (trong <em>unbelievable</em>: root = <em>believe</em>, stem của <em>un-</em> = <em>believable</em>).</li>
+                <li><strong>• Derivational vs. Inflectional Morphemes:</strong> Phụ tố phái sinh (<em>Derivational</em>) tạo từ mới hoặc đổi từ loại (<em>teach → teacher</em>) và luôn gắn <strong>TRƯỚC</strong> phụ tố biến hình (<em>Inflectional</em>). Tiếng Anh chỉ có đúng <strong>8 Inflectional Morphemes</strong> (đều là hậu tố, không đổi từ loại): <code>-s</code> (số nhiều N), <code>-'s</code> (sở hữu N), <code>-s</code> (ngôi 3 số ít V), <code>-ed</code> (quá khứ V), <code>-ing</code> (tiếp diễn V), <code>-en/-ed</code> (quá khứ phân từ V), <code>-er</code> (so sánh hơn Adj/Adv), <code>-est</code> (so sánh nhất Adj/Adv).</li>
+              </ul>
+            `
+          },
+          {
+            title: '3. Allomorphs & Morphophonemic Rules (Biến thể Hình vị)',
+            badge: 'Bổ sung từ Slide Cô Nhung',
+            content: `
+              <p class="text-xs sm:text-sm mb-3"><strong>Allomorph</strong> là các biến thể ngữ âm khác nhau của cùng một hình vị (tương tự Allophone của Phoneme). Quy tắc biến âm hình thái học (<em>Morphophonemic Rules</em>) tiêu biểu:</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-theme text-[#FF7EB6]">
+                      <th class="py-2 pr-2">Hình vị gốc</th>
+                      <th class="py-2 px-2">Các biến thể (Allomorphs)</th>
+                      <th class="py-2 pl-2">Quy tắc đồng hóa ngữ âm (Assimilation)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y border-theme">
+                    <tr>
+                      <td class="py-2 font-mono font-bold">{-s} (Plural)</td>
+                      <td class="py-2 font-mono">[-z], [-s], [-əz]</td>
+                      <td class="py-2"><code>[-z]</code> sau hữu thanh không xuýt (<em>dogs</em>); <code>[-s]</code> sau vô thanh không xuýt (<em>cats</em>); <code>[-əz]</code> sau âm xuýt sibilants <code>/s, z, ʃ, ʒ, tʃ, dʒ/</code> (<em>dishes</em>).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-mono font-bold">{in-} (Phủ định)</td>
+                      <td class="py-2 font-mono">in-, il-, im-, ir-</td>
+                      <td class="py-2"><code>il-</code> trước <code>/l/</code> (<em>illegal</em>); <code>im-</code> trước âm môi <code>/p, b, m/</code> (<em>impossible, imbalance</em>); <code>ir-</code> trước <code>/r/</code> (<em>irregular</em>); <code>in-</code> ở các vị trí còn lại (<em>inactive</em>).</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-mono font-bold">{con-} (Cùng nhau)</td>
+                      <td class="py-2 font-mono">con-, col-, com-, cor-</td>
+                      <td class="py-2"><code>col-</code> trước <code>/l/</code> (<em>collect</em>); <code>com-</code> trước âm môi <code>/p, b, m/</code> (<em>compose, combine</em>); <code>cor-</code> trước <code>/r/</code> (<em>correct</em>); <code>con-</code> ở vị trí khác (<em>connect</em>).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            title: '4. Quy tắc xác định Từ loại của Từ ghép (Compounds) & Cây Mơ hồ',
+            badge: 'Quy tắc Head-Final & Ngoại lệ',
+            content: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-amber-400">Quy tắc xác định từ loại của Compound Words:</div>
+                  <p class="mt-1">1. <strong>Quy tắc chung (Head-final):</strong> Khi hai từ khác từ loại ghép lại, từ loại của toàn bộ từ ghép được quyết định bởi <strong>từ đứng thứ hai (từ cuối cùng)</strong>:</p>
+                  <ul class="list-disc pl-5 mt-1 space-y-1 font-mono text-xs">
+                    <li>head (N) + strong (Adj) → <strong>headstrong (Adj)</strong></li>
+                    <li>sweet (Adj) + heart (N) → <strong>sweetheart (N)</strong></li>
+                    <li>over (Prep) + come (V) → <strong>overcome (V)</strong></li>
+                  </ul>
+                  <p class="mt-2 text-[#FF7EB6] font-semibold">2. Ngoại lệ Giới từ (Preposition Exception): Nếu từ đứng sau là một giới từ (Preposition), từ loại của từ ghép lấy theo <strong>từ đứng đầu</strong>:</p>
+                  <p class="font-mono text-xs mt-1">• sun (N) + down (Prep) → <strong>sundown (N)</strong> &nbsp;|&nbsp; passer (N) + by (Prep) → <strong>passerby (N)</strong></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="academia-subtle p-3 rounded-xl">
+                    <div class="font-bold text-cyan-400">Cây mơ hồ Từ ghép: "top hat rack"</div>
+                    <p class="mt-1">• Nghĩa (a): Giá treo mũ chóp cao → <code class="font-mono">[[top hat] rack]</code> (<em>top hat</em> ghép trước rồi mới ghép với <em>rack</em>).</p>
+                    <p class="mt-1">• Nghĩa (b): Giá treo mũ đặt ở trên cùng → <code class="font-mono">[top [hat rack]]</code> (<em>hat rack</em> ghép trước rồi mới ghép với <em>top</em>).</p>
+                  </div>
+                  <div class="academia-subtle p-3 rounded-xl">
+                    <div class="font-bold text-[#FF7EB6]">Cây mơ hồ Phụ tố: "unlockable"</div>
+                    <p class="mt-1">• Nghĩa (a): Không thể khóa được → <code class="font-mono">[un + [lock + able]]</code> (<em>lock + able → lockable (Adj)</em>, sau đó <em>un-</em> gắn vào Adj).</p>
+                    <p class="mt-1">• Nghĩa (b): Có thể mở khóa được → <code class="font-mono">[[un + lock] + able]</code> (<em>un + lock → unlock (V)</em>, sau đó <em>-able</em> gắn vào V).</p>
+                  </div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 4,
+        num: 'Chương IV',
+        enTitle: 'Syntax',
+        viTitle: 'Cú pháp học',
+        accent: '#10B981',
+        summary: 'Trọn bộ kiến thức bài giảng Unit 4: Tính đúng ngữ pháp, Mơ hồ cấu trúc, Phạm trù từ vựng & chức năng, Cấu trúc X-bar (Head, Complement, Specifier), Quan hệ thống trị (Dominate) và Mệnh đề nhúng CP → C S.',
+        blocks: [
+          {
+            title: '1. Grammaticality (Tính đúng ngữ pháp) & Structural Ambiguity (Mơ hồ cấu trúc)',
+            badge: 'Bài giảng Unit 4',
+            content: `
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li><strong>• Grammatical vs. Meaningful:</strong> Tính đúng ngữ pháp độc lập với nghĩa thực tế. Câu kinh điển của Noam Chomsky: <em>"Colorless green ideas sleep furiously"</em> hoàn toàn <strong>đúng ngữ pháp (grammatical)</strong> về trật tự từ nhưng vô nghĩa về ngữ nghĩa.</li>
+                <li><strong>• Structural Ambiguity (Mơ hồ cấu trúc):</strong> Một câu có nhiều hơn một cấu trúc cây cú pháp nên có nhiều cách hiểu khác nhau:
+                  <br/>— <em>"old men and women"</em>: <code>[old [men and women]]</code> (cả đàn ông và phụ nữ đều già) vs. <code>[[old men] and [women]]</code> (chỉ đàn ông già).
+                  <br/>— <em>"The boy saw the man with the telescope"</em>: PP <em>with the telescope</em> bổ nghĩa cho động từ <em>saw</em> (cậu bé dùng kính viễn vọng để nhìn) hoặc bổ nghĩa cho danh từ <em>the man</em> (người đàn ông cầm kính viễn vọng).
+                </li>
+              </ul>
+            `
+          },
+          {
+            title: '2. Cấu trúc X-bar (X̄ Schema): Head, Complement & Specifier',
+            badge: 'Bổ sung từ Slide Cô Nhung',
+            content: `
+              <p class="text-xs sm:text-sm mb-3">Mọi ngữ đoạn (XP: NP, VP, AP, PP) đều được tổ chức theo khuôn mẫu tầng bậc <strong>X-bar (X̄)</strong> gồm 3 thành phần cốt lõi:</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl border-l-4 border-[#FF7EB6]">
+                  <div class="font-bold text-[#FF7EB6]">1. Head (Từ trung tâm - X)</div>
+                  <p class="mt-1">Thành phần <strong>bắt buộc</strong> quyết định bản chất và tên gọi của cả ngữ đoạn. Ví dụ: trong <em>"the mother of James Whistler"</em>, Head là danh từ <strong>mother</strong> (N).</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl border-l-4 border-cyan-400">
+                  <div class="font-bold text-cyan-400">2. Complement (Bổ ngữ)</div>
+                  <p class="mt-1">Ngữ đoạn đi ngay sau Head (là chị em — <em>sister</em> của Head dưới nút X̄) để hoàn thiện nghĩa cho Head. Ví dụ: PP <strong>of James Whistler</strong> là Complement của N <em>mother</em>.</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl border-l-4 border-amber-400">
+                  <div class="font-bold text-amber-400">3. Specifier (Từ chỉ định)</div>
+                  <p class="mt-1">Thành phần đứng trước X̄ (là chị em của X̄ dưới nút XP) giúp giới hạn/xác định ngữ đoạn. Ví dụ: mạo từ <strong>the</strong> là Specifier của NP.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '3. Quan hệ Thống trị (Dominate) & Mệnh đề phụ (CP → C S)',
+            badge: 'Trọng tâm Vẽ Cây Cú Pháp',
+            content: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-emerald-400">Quan hệ Dominate & Immediately Dominate trên cây cú pháp:</div>
+                  <p class="mt-1">• Nút A <strong>thống trị (dominates)</strong> nút B nếu có đường đi hướng xuống liên tục từ A tới B.</p>
+                  <p class="mt-1">• Nút A <strong>thống trị trực tiếp (immediately dominates)</strong> nút B nếu A nằm ngay phía trên B một bậc (không có nút trung gian).</p>
+                  <p class="mt-1">• <strong>Định nghĩa cấu trúc của Chủ ngữ & Tân ngữ:</strong> <strong>Subject (Chủ ngữ)</strong> là NP bị nút <code>S</code> thống trị trực tiếp (<code>S → NP VP</code>). <strong>Direct Object (Tân ngữ trực tiếp)</strong> là NP bị nút <code>VP</code> (hoặc V̄) thống trị trực tiếp (<code>VP → V NP</code>).</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-cyan-400">Mệnh đề phụ nhúng & Bổ ngữ từ (Complementizer Phrase - CP):</div>
+                  <p class="mt-1">Các động từ như <em>say, think, know, believe</em> có thể nhận cả một mệnh đề làm bổ ngữ thông qua từ nối <strong>Complementizer (C)</strong> như <em>that, if, whether</em>:</p>
+                  <div class="font-mono text-xs bg-black/30 p-2.5 rounded-lg mt-2 text-cyan-300">
+                    VP → V CP &nbsp;&nbsp;|&nbsp;&nbsp; CP → C S &nbsp;&nbsp;(với C = "that")
+                  </div>
+                  <p class="mt-2">Ví dụ bài giảng & bài tập về nhà: <em>"The professor said <strong>that</strong> the student passed the exam"</em> và <em>"The little boy said <strong>that</strong> his mother bought a new car"</em> (Bạn có thể vẽ trực tiếp cây này ở Tab 3!).</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 5,
+        num: 'Chương V',
+        enTitle: 'Semantics',
+        viTitle: 'Ngữ nghĩa học',
+        accent: '#F59E0B',
+        summary: 'Nghĩa từ vựng (Lexical Semantics), nét nghĩa, quan hệ từ vựng, vai nghĩa (Theta Roles), ngữ nghĩa câu (Entailment, Paraphrase, Tautology, Contradiction) và cấu trúc Vị từ - Tham tố (Predicate & Argument).',
+        blocks: [
+          {
+            title: '1. Lexical Relations (Quan hệ Nghĩa Từ vựng)',
+            badge: 'Từ vựng học',
+            content: `
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li><strong>• Synonymy (Đồng nghĩa):</strong> Các từ có nghĩa giống hoặc gần giống nhau (<em>buy / purchase, big / large</em>).</li>
+                <li><strong>• Antonymy (Trái nghĩa):</strong> Chia 3 loại: (1) <em>Gradable</em> (có cấp độ: <em>hot / cold</em>); (2) <em>Complementary</em> (loại trừ tuyệt đối: <em>alive / dead, present / absent</em>); (3) <em>Relational / Converse</em> (quan hệ đối ứng: <em>buy / sell, teacher / student</em>).</li>
+                <li><strong>• Hyponymy (Bao nghĩa):</strong> Nghĩa của từ hạ vị (<em>hyponym</em>: <em>rose, tulip</em>) nằm trong nghĩa của từ thượng vị (<em>superordinate / hypernym</em>: <em>flower</em>).</li>
+                <li><strong>• Homonymy vs. Polysemy:</strong> <em>Homonyms</em> là từ đồng âm/đồng tự khác nguồn gốc, nghĩa không liên quan (<em>bank</em> bờ sông vs. <em>bank</em> ngân hàng). <em>Polysemy</em> là từ đa nghĩa có liên hệ nét nghĩa (<em>head</em> cái đầu vs. <em>head</em> trưởng phòng).</li>
+              </ul>
+            `
+          },
+          {
+            title: '2. Theta Roles (Vai nghĩa) & Predicate-Argument Structure (Vị từ - Tham tố)',
+            badge: 'Trọng tâm Bài tập',
+            content: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-amber-400">Các Vai nghĩa (Thematic / Theta Roles) chính:</div>
+                  <p class="mt-1"><strong>Agent</strong> (Tác thể chủ động: <em><u>The boy</u> kicked the ball</em>) • <strong>Theme / Patient</strong> (Đối thể chịu tác động: <em>The boy kicked <u>the ball</u></em>) • <strong>Experiencer</strong> (Thể nghiệm cảm xúc/tri giác: <em><u>Mary</u> heard the music</em>) • <strong>Instrument</strong> (Công cụ: <em>with <u>a key</u></em>) • <strong>Location / Source / Goal</strong> (Địa điểm / Nguồn / Đích).</p>
+                </div>
+                <div class="academia-subtle p-3.5 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">Cách đếm số Vị từ (Predicates) trong một câu:</div>
+                  <p class="mt-1">Trong ngữ nghĩa học, mọi <strong>Động từ chính (V), Tính từ (Adj), Danh từ (N) và Giới từ (P)</strong> biểu thị thuộc tính hoặc quan hệ đều được tính là một <strong>Predicate</strong>.</p>
+                  <p class="mt-1 font-mono text-xs bg-black/25 p-2 rounded-lg">Ví dụ: "A <u>beautiful</u> (1), <u>young</u> (2) <u>woman</u> (3) <u>entered</u> (4) the <u>gym</u> (5)." → Có tổng cộng <strong>5 predicates</strong>.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '3. Sentential Semantics (Quan hệ Ngữ nghĩa cấp độ Câu)',
+            badge: 'Logic Ngữ nghĩa',
+            content: `
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li><strong>• Paraphrase (Phỏng nghĩa):</strong> Hai câu có cùng điều kiện chân trị (luôn cùng đúng hoặc cùng sai). Ví dụ: <em>"John kissed Mary"</em> và <em>"Mary was kissed by John"</em>.</li>
+                <li><strong>• Entailment (Kéo theo ngữ nghĩa):</strong> Nếu câu A đúng thì câu B bắt buộc phải đúng (một chiều). Ví dụ: <em>"John assassinated the president"</em> entails <em>"The president is dead"</em>.</li>
+                <li><strong>• Tautology / Analytic Sentence (Câu hiển nhiên đúng):</strong> Luôn đúng do nghĩa của từ (<em>"A bachelor is an unmarried man"</em>).</li>
+                <li><strong>• Contradiction (Câu mâu thuẫn):</strong> Luôn sai do nghĩa trái ngược (<em>"My unmarried sister is married to a bachelor"</em>).</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 6,
+        num: 'Chương VI',
+        enTitle: 'Pragmatics',
+        viTitle: 'Ngữ dụng học',
+        accent: '#EC4899',
+        summary: 'Nghĩa trong ngữ cảnh giao tiếp: Biểu thức trực chỉ (Deixis), Tiền giả định (Presupposition), Hành vi ngôn từ (Speech Acts) và Nguyên tắc cộng tác hội thoại của Grice (4 Maxims).',
+        blocks: [
+          {
+            title: '1. Deixis (Trực chỉ) & Presupposition (Tiền giả định)',
+            badge: 'Ngữ cảnh Giao tiếp',
+            content: `
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li><strong>• Deixis (Biểu thức trực chỉ):</strong> Những từ ngữ chỉ xác định được nghĩa khi gắn với ngữ cảnh người nói: <em>Person deixis</em> (I, you, we), <em>Spatial deixis</em> (here, there, this, that), <em>Temporal deixis</em> (now, tomorrow, yesterday).</li>
+                <li><strong>• Presupposition (Tiền giả định):</strong> Điều kiện nền tảng được người nói mặc định là đúng trước khi phát ngôn, <strong>vẫn giữ nguyên ngay cả khi phủ định câu (Constancy under negation)</strong>. Ví dụ: <em>"John stopped smoking"</em> và <em>"John didn't stop smoking"</em> đều có chung tiền giả định: <strong>John used to smoke</strong>.</li>
+              </ul>
+            `
+          },
+          {
+            title: '2. Speech Acts (Lý thuyết Hành vi Ngôn từ — J.L. Austin & J. Searle)',
+            badge: 'Hành động qua Lời nói',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">1. Locutionary Act</div>
+                  <p class="mt-1">Hành vi tạo lời: Phát ra chuỗi âm thanh có nghĩa ngữ pháp chuẩn xác (vd: nói câu <em>"It's very cold in here"</em>).</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-cyan-400">2. Illocutionary Act</div>
+                  <p class="mt-1">Hành vi tại lời (mục đích thực sự): Lời đề nghị gián tiếp yêu cầu người nghe đóng cửa sổ (<em>Indirect request to close the window</em>).</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-emerald-400">3. Perlocutionary Act</div>
+                  <p class="mt-1">Hành vi mượn lời (tác động thực tế): Người nghe đứng dậy và đóng cửa sổ lại.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: '3. Grice’s Cooperative Principle & 4 Conversational Maxims',
+            badge: 'Trọng tâm Đề thi',
+            content: `
+              <p class="text-xs sm:text-sm mb-3">Nhà triết học <strong>H.P. Grice</strong> đề xuất 4 phương châm cộng tác hội thoại; khi cố tình vi phạm (<em>flouting</em>) sẽ tạo ra <strong>Hàm ý hội thoại (Conversational Implicature)</strong>:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-amber-400">1. Maxim of Quantity (Phương châm về Lượng)</div>
+                  <p class="mt-1">Cung cấp lượng thông tin vừa đủ, không quá ít cũng không thừa. <em>Ví dụ vi phạm:</em> Hỏi "How did you do on the exam?" — Đáp "Well, I didn't fail" (Hàm ý: Điểm không cao).</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-[#FF7EB6]">2. Maxim of Quality (Phương châm về Chất)</div>
+                  <p class="mt-1">Nói điều mình tin là đúng sự thật, có bằng chứng. <em>Ví dụ vi phạm (nói mỉa/ẩn dụ):</em> "Queen Victoria was made of iron."</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-cyan-400">3. Maxim of Relation / Relevance (Quan hệ)</div>
+                  <p class="mt-1">Nói đúng trọng tâm, liên quan đến chủ đề đang trao đổi. <em>Ví dụ vi phạm:</em> A: "Where's my box of chocolates?" — B: "The children were in your room this morning."</p>
+                </div>
+                <div class="academia-subtle p-3 rounded-xl">
+                  <div class="font-bold text-emerald-400">4. Maxim of Manner (Phương châm Cách thức)</div>
+                  <p class="mt-1">Trình bày rõ ràng, mạch lạc, tránh mơ hồ, rườm rà. <em>Ví dụ vi phạm:</em> Đánh vần từng chữ <em>"I-C-E C-R-E-A-M"</em> trước mặt trẻ nhỏ để tránh trẻ hiểu.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    function renderCurriculum() {
+      const grid = document.getElementById('chapterSelectorGrid');
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const active = ch.id === state.activeChapter;
+        return `
+          <button
+            onclick="selectChapter(${ch.id})"
+            class="p-3 rounded-2xl text-left transition border ${active ? 'academia-card border-2 border-[#FF7EB6] shadow-md' : 'academia-subtle hover:border-[#FF7EB6]/60'}"
+          >
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider" style="color:${ch.accent}">
+              <span>${ch.num}</span>
+              ${active ? '<span>● Đang học</span>' : ''}
+            </div>
+            <div class="font-heading-serif font-bold text-sm sm:text-base mt-1 leading-snug">${ch.enTitle}</div>
+            <div class="text-xs text-muted-theme mt-0.5">${ch.viTitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      const ch = CHAPTERS.find(c => c.id === state.activeChapter) || CHAPTERS[0];
+      const container = document.getElementById('chapterContentContainer');
+      // Single clean chapter title header (never duplicated)
+      container.innerHTML = `
+        <div class="academia-card rounded-2xl p-5 sm:p-6 border-l-4" style="border-left-color:${ch.accent}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono uppercase tracking-widest px-2.5 py-1 rounded-lg bg-white/5" style="color:${ch.accent}">
+              ${ch.num} • Syllabus Module 0${ch.id}
+            </span>
+            <div class="flex gap-2">
+              <button onclick="selectChapter(${ch.id > 1 ? ch.id - 1 : 6})" class="px-3 py-1 rounded-lg academia-subtle text-xs hover:border-[#FF7EB6]">← Chương trước</button>
+              <button onclick="selectChapter(${ch.id < 6 ? ch.id + 1 : 1})" class="px-3 py-1 rounded-lg academia-subtle text-xs hover:border-[#FF7EB6]">Chương tiếp →</button>
+            </div>
+          </div>
+          <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-3">
+            ${ch.enTitle} <span class="text-muted-theme font-normal">/</span> <span style="color:${ch.accent}">${ch.viTitle}</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-2 leading-relaxed">${ch.summary}</p>
+        </div>
+
+        <div class="space-y-4">
+          ${ch.blocks.map(b => `
+            <article class="academia-card rounded-2xl p-5 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-theme pb-2.5">
+                <h3 class="font-heading-serif text-lg sm:text-xl font-bold">${b.title}</h3>
+                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full academia-subtle text-[#FF7EB6]">${b.badge}</span>
+              </div>
+              <div class="leading-relaxed">${b.content}</div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectChapter(id) {
+      state.activeChapter = id;
+      renderCurriculum();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. GLOBAL CONCEPT SEARCH ENGINE
+    // -------------------------------------------------------------------------
+    const SEARCH_INDEX = [
+      { term: 'What is Language? / Bản chất của Ngôn ngữ', cat: 'Chương I', desc: 'Ký hiệu ngôn ngữ, tính võ đoán, sáng tạo, đệ quy, ngữ năng vs ngữ thi.', action: () => { switchTab('curriculum'); selectChapter(1); } },
+      { term: 'Phonetics & Phonology / Ngữ âm & Âm vị học', cat: 'Chương II', desc: '44 âm vị IPA, Phonemes vs Allophones, Minimal Pairs, vị trí cấu âm.', action: () => { switchTab('curriculum'); selectChapter(2); } },
+      { term: 'Morphology / Hình thái học', cat: 'Chương III', desc: 'Morphemes, Bound roots, Derivational vs Inflectional, Allomorphs, Compounds.', action: () => { switchTab('curriculum'); selectChapter(3); } },
+      { term: 'Syntax / Cú pháp học', cat: 'Chương IV', desc: 'SVO, Structural Ambiguity, X-bar (Head, Complement, Specifier), Dominate, CP -> C S.', action: () => { switchTab('curriculum'); selectChapter(4); } },
+      { term: 'Semantics / Ngữ nghĩa học', cat: 'Chương V', desc: 'Lexical relations, Theta Roles, Entailment, Paraphrase, Predicate & Argument.', action: () => { switchTab('curriculum'); selectChapter(5); } },
+      { term: 'Pragmatics / Ngữ dụng học', cat: 'Chương VI', desc: 'Deixis, Presupposition, Speech Acts, Grice’s Cooperative Principle & 4 Maxims.', action: () => { switchTab('curriculum'); selectChapter(6); } },
+      { term: 'Linguistic Sign (Signifier & Signified)', cat: 'Chương I', desc: 'Cái biểu đạt (hình ảnh âm thanh) và Cái được biểu đạt (khái niệm) của Saussure.', action: () => { switchTab('curriculum'); selectChapter(1); } },
+      { term: 'Allomorphs & Morphophonemic Rules', cat: 'Chương III', desc: 'Biến thể [-z], [-s], [-əz] và đồng hóa tiền tố {in-} -> in-/il-/im-/ir-, {con-} -> con-/col-/com-/cor-.', action: () => { switchTab('curriculum'); selectChapter(3); } },
+      { term: 'Compound Words (Head-final & Preposition Exception)', cat: 'Chương III', desc: 'Từ loại lấy theo từ đứng cuối (headstrong -> Adj), ngoại lệ giới từ lấy từ đầu (sundown -> N).', action: () => { switchTab('curriculum'); selectChapter(3); } },
+      { term: 'X-bar Schema (Head, Complement, Specifier)', cat: 'Chương IV', desc: 'Head (từ trung tâm), Complement (bổ ngữ đi sau Head), Specifier (từ chỉ định đứng trước).', action: () => { switchTab('curriculum'); selectChapter(4); } },
+      { term: 'Dominate & Immediately Dominate', cat: 'Chương IV', desc: 'Quan hệ thống trị trên cây cú pháp để xác định Subject (NP dưới S) và Direct Object.', action: () => { switchTab('curriculum'); selectChapter(4); } },
+      { term: 'Complementizer Phrase (CP → C S)', cat: 'Chương IV', desc: 'Cấu trúc mệnh đề phụ nhúng sau từ nối "that" (vd: The little boy said that his mother bought a new car).', action: () => { switchTab('morphsyntax'); } },
+      { term: 'Velar Nasal /ŋ/', cat: 'Chương II • IPA Lab', desc: 'Phụ âm mũi ngạc mềm hữu thanh trong từ "sing" /sɪŋ/.', action: () => { switchTab('phonetics'); selectPhoneme('ŋ'); } },
+      { term: 'Predicate & Argument (Đếm số vị từ)', cat: 'Chương V', desc: 'V, Adj, N, P đều là vị từ. Câu "A beautiful, young woman entered the gym" có 5 predicates.', action: () => { switchTab('curriculum'); selectChapter(5); } },
+      { term: 'Grice’s 4 Conversational Maxims', cat: 'Chương VI', desc: 'Quantity (Lượng), Quality (Chất), Relation (Quan hệ), Manner (Cách thức).', action: () => { switchTab('curriculum'); selectChapter(6); } }
+    ];
+
+    function handleGlobalSearch(query) {
+      const box = document.getElementById('globalSearchResults');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const q = query.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matches = SEARCH_INDEX.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.cat.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-4 text-xs text-muted-theme">Không tìm thấy thuật ngữ "${query}". Hãy thử: <em>Allomorph, X-bar, CP, Signifier, Predicate, Velar...</em></div>`;
+      } else {
+        box.innerHTML = matches.map((m, idx) => `
+          <button onclick="executeSearchAction(${idx})" class="w-full text-left p-3 hover:bg-[#FF7EB6]/10 transition block">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs sm:text-sm text-[#FF7EB6]">${m.term}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded academia-subtle">${m.cat}</span>
+            </div>
+            <p class="text-xs text-muted-theme mt-0.5 line-clamp-2">${m.desc}</p>
+          </button>
+        `).join('');
+        window._currentSearchMatches = matches;
+      }
+      box.classList.remove('hidden');
+    }
+
+    function executeSearchAction(idx) {
+      const item = window._currentSearchMatches[idx];
+      if (item && item.action) item.action();
+      document.getElementById('globalSearchResults').classList.add('hidden');
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('globalSearchResults').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#globalSearchInput') && !e.target.closest('#globalSearchResults')) {
+        document.getElementById('globalSearchResults').classList.add('hidden');
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. PHONETICS & 44 IPA LAB DATA + VOCAL TRACT ANIMATOR
+    // -------------------------------------------------------------------------
+    const IPA_DATA = [
+      // 24 Consonants
+      { sym: 'p', type: 'Consonant', voiced: false, word: 'pen', ipa: '/pen/', desc: 'Voiceless Bilabial Stop', tip: 'Hai môi mím chặt chặn luồng hơi rồi bật mạnh, dây thanh không rung.', dot: [62, 132], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'b', type: 'Consonant', voiced: true, word: 'bad', ipa: '/bæd/', desc: 'Voiced Bilabial Stop', tip: 'Hai môi mím chặt bật hơi như /p/ nhưng dây thanh rung mạnh.', dot: [62, 132], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 't', type: 'Consonant', voiced: false, word: 'tea', ipa: '/tiː/', desc: 'Voiceless Alveolar Stop', tip: 'Đầu lưỡi chạm chặt vùng lợi sau răng cửa trên, bật hơi vô thanh.', dot: [80, 118], tongue: 'M 80,120 Q 120,136 168,148 Q 185,160 182,185 L 145,185 Q 115,172 80,120 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'd', type: 'Consonant', voiced: true, word: 'dog', ipa: '/dɒg/', desc: 'Voiced Alveolar Stop', tip: 'Đầu lưỡi chạm lợi sau răng trên như /t/, kết hợp rung dây thanh.', dot: [80, 118], tongue: 'M 80,120 Q 120,136 168,148 Q 185,160 182,185 L 145,185 Q 115,172 80,120 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'k', type: 'Consonant', voiced: false, word: 'cat', ipa: '/kæt/', desc: 'Voiceless Velar Stop', tip: 'Cuống lưỡi nâng lên chạm ngạc mềm (velum) chặn hơi rồi bật ra.', dot: [162, 108], tongue: 'M 88,162 Q 132,126 162,109 Q 185,140 182,185 L 145,185 Q 115,172 88,162 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'g', type: 'Consonant', voiced: true, word: 'go', ipa: '/gəʊ/', desc: 'Voiced Velar Stop', tip: 'Cuống lưỡi chạm ngạc mềm như /k/ nhưng có rung thanh quản.', dot: [162, 108], tongue: 'M 88,162 Q 132,126 162,109 Q 185,140 182,185 L 145,185 Q 115,172 88,162 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'f', type: 'Consonant', voiced: false, word: 'fish', ipa: '/fɪʃ/', desc: 'Voiceless Labiodental Fricative', tip: 'Răng cửa trên chạm nhẹ môi dưới tạo khe hẹp cho hơi ma sát.', dot: [67, 134], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'v', type: 'Consonant', voiced: true, word: 'van', ipa: '/væn/', desc: 'Voiced Labiodental Fricative', tip: 'Răng trên chạm môi dưới ma sát hữu thanh.', dot: [67, 134], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'θ', type: 'Consonant', voiced: false, word: 'thin', ipa: '/θɪn/', desc: 'Voiceless Interdental Fricative', tip: 'Đầu lưỡi đặt nhẹ giữa hai hàm răng trên và dưới, thổi hơi vô thanh.', dot: [68, 131], tongue: 'M 68,131 Q 115,142 168,152 Q 185,162 182,185 L 145,185 Q 115,172 68,131 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ð', type: 'Consonant', voiced: true, word: 'this', ipa: '/ðɪs/', desc: 'Voiced Interdental Fricative', tip: 'Đầu lưỡi đặt giữa hai hàm răng như /θ/ nhưng dây thanh rung.', dot: [68, 131], tongue: 'M 68,131 Q 115,142 168,152 Q 185,162 182,185 L 145,185 Q 115,172 68,131 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 's', type: 'Consonant', voiced: false, word: 'sun', ipa: '/sʌn/', desc: 'Voiceless Alveolar Fricative', tip: 'Đầu lưỡi nâng gần lợi tạo rãnh hẹp, luồng hơi xì sắc nét (sibilant).', dot: [82, 121], tongue: 'M 82,123 Q 120,136 168,148 Q 185,160 182,185 L 145,185 Q 115,172 82,123 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'z', type: 'Consonant', voiced: true, word: 'zoo', ipa: '/zuː/', desc: 'Voiced Alveolar Fricative', tip: 'Khẩu hình giống /s/ nhưng dây thanh rung tạo tiếng vo ve hữu thanh.', dot: [82, 121], tongue: 'M 82,123 Q 120,136 168,148 Q 185,160 182,185 L 145,185 Q 115,172 82,123 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ʃ', type: 'Consonant', voiced: false, word: 'sheep', ipa: '/ʃiːp/', desc: 'Voiceless Palato-alveolar Fricative', tip: 'Mặt lưỡi nâng lên vùng sau lợi/ngạc cứng, môi hơi chu tròn.', dot: [102, 108], tongue: 'M 84,136 Q 112,110 165,142 Q 185,160 182,185 L 145,185 Q 115,172 84,136 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ʒ', type: 'Consonant', voiced: true, word: 'vision', ipa: '/ˈvɪʒn/', desc: 'Voiced Palato-alveolar Fricative', tip: 'Khẩu hình giống /ʃ/ kết hợp rung dây thanh.', dot: [102, 108], tongue: 'M 84,136 Q 112,110 165,142 Q 185,160 182,185 L 145,185 Q 115,172 84,136 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'tʃ', type: 'Consonant', voiced: false, word: 'chair', ipa: '/tʃeə/', desc: 'Voiceless Palato-alveolar Affricate', tip: 'Âm tắc-xát: Bắt đầu chặn hơi ở lợi (/t/) rồi thả chậm qua khe ngạc (/ʃ/).', dot: [96, 112], tongue: 'M 82,126 Q 112,112 165,142 Q 185,160 182,185 L 145,185 Q 115,172 82,126 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'dʒ', type: 'Consonant', voiced: true, word: 'judge', ipa: '/dʒʌdʒ/', desc: 'Voiced Palato-alveolar Affricate', tip: 'Âm tắc-xát hữu thanh đối ứng với /tʃ/.', dot: [96, 112], tongue: 'M 82,126 Q 112,112 165,142 Q 185,160 182,185 L 145,185 Q 115,172 82,126 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'm', type: 'Consonant', voiced: true, word: 'man', ipa: '/mæn/', desc: 'Voiced Bilabial Nasal', tip: 'Hai môi khép kín, ngạc mềm hạ xuống để luồng hơi thoát qua khoang mũi.', dot: [62, 132], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 178,116 186,134' },
+      { sym: 'n', type: 'Consonant', voiced: true, word: 'no', ipa: '/nəʊ/', desc: 'Voiced Alveolar Nasal', tip: 'Đầu lưỡi chạm lợi chặn khoang miệng, ngạc mềm hạ mở lối khoang mũi.', dot: [80, 118], tongue: 'M 80,120 Q 120,136 168,148 Q 185,160 182,185 L 145,185 Q 115,172 80,120 Z', velum: 'M 155,104 Q 178,116 186,134' },
+      { sym: 'ŋ', type: 'Consonant', voiced: true, word: 'sing', ipa: '/sɪŋ/', desc: 'Voiced Velar Nasal', tip: 'Cuống lưỡi nâng chạm ngạc mềm (velum), hạ ngạc mềm cho hơi thoát qua mũi.', dot: [162, 110], tongue: 'M 88,162 Q 132,126 162,110 Q 185,140 182,185 L 145,185 Q 115,172 88,162 Z', velum: 'M 155,104 Q 178,116 186,134' },
+      { sym: 'l', type: 'Consonant', voiced: true, word: 'leg', ipa: '/leg/', desc: 'Voiced Alveolar Lateral Liquid', tip: 'Đầu lưỡi chạm lợi giữa nhưng hai bên rìa lưỡi hạ thấp cho hơi thoát qua.', dot: [80, 118], tongue: 'M 80,120 Q 120,145 168,152 Q 185,160 182,185 L 145,185 Q 115,172 80,120 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'r', type: 'Consonant', voiced: true, word: 'red', ipa: '/red/', desc: 'Voiced Alveolar / Retroflex Liquid', tip: 'Đầu lưỡi hơi uốn cong hướng về sau lợi mà không chạm hẳn vào vòm miệng.', dot: [92, 122], tongue: 'M 88,125 Q 122,138 168,150 Q 185,160 182,185 L 145,185 Q 115,172 88,125 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'w', type: 'Consonant', voiced: true, word: 'wet', ipa: '/wet/', desc: 'Voiced Labio-velar Glide', tip: 'Môi chu tròn (bilabial) đồng thời cuống lưỡi nâng về phía ngạc mềm (velar).', dot: [62, 132], tongue: 'M 88,158 Q 132,128 162,118 Q 185,145 182,185 L 145,185 Q 115,172 88,158 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'j', type: 'Consonant', voiced: true, word: 'yes', ipa: '/jes/', desc: 'Voiced Palatal Glide', tip: 'Mặt lưỡi giữa nâng cao hướng về ngạc cứng (hard palate).', dot: [118, 106], tongue: 'M 86,146 Q 118,108 165,142 Q 185,160 182,185 L 145,185 Q 115,172 86,146 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'h', type: 'Consonant', voiced: false, word: 'hat', ipa: '/hæt/', desc: 'Voiceless Glottal Fricative', tip: 'Luồng hơi đi tự do qua khoang miệng và ma sát nhẹ tại khe thanh môn (glottis).', dot: [186, 195], tongue: 'M 85,160 Q 125,148 168,154 Q 185,162 182,185 L 145,185 Q 115,172 85,160 Z', velum: 'M 155,104 Q 182,102 195,104' },
+
+      // 20 Vowels (12 Monophthongs + 8 Diphthongs)
+      { sym: 'iː', type: 'Vowel', voiced: true, word: 'see', ipa: '/siː/', desc: 'High Front Unrounded Tense Vowel', tip: 'Lưỡi nâng cao và đẩy ra trước, khóe miệng kéo dẹt căng cơ.', dot: [96, 118], tongue: 'M 82,135 Q 105,114 158,145 Q 185,160 182,185 L 145,185 Q 115,172 82,135 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɪ', type: 'Vowel', voiced: true, word: 'sit', ipa: '/sɪt/', desc: 'High-Mid Front Unrounded Lax Vowel', tip: 'Lưỡi hơi thấp và lùi nhẹ so với /iː/, cơ miệng thả lỏng.', dot: [102, 124], tongue: 'M 84,140 Q 108,122 160,148 Q 185,160 182,185 L 145,185 Q 115,172 84,140 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'e', type: 'Vowel', voiced: true, word: 'bed', ipa: '/bed/', desc: 'Mid Front Unrounded Lax Vowel', tip: 'Lưỡi ở độ cao trung bình phía trước, miệng mở vừa phải.', dot: [102, 134], tongue: 'M 84,146 Q 110,132 162,150 Q 185,160 182,185 L 145,185 Q 115,172 84,146 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'æ', type: 'Vowel', voiced: true, word: 'cat', ipa: '/kæt/', desc: 'Low Front Unrounded Lax Vowel', tip: 'Hàm hạ thấp mở rộng, thân lưỡi đặt thấp ở phía trước.', dot: [104, 152], tongue: 'M 84,158 Q 112,150 165,158 Q 185,164 182,185 L 145,185 Q 115,172 84,158 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɑː', type: 'Vowel', voiced: true, word: 'father', ipa: '/ˈfɑːðə/', desc: 'Low Back Unrounded Tense Vowel', tip: 'Hàm hạ sâu, lưỡi lùi về phía sau, môi không tròn.', dot: [148, 154], tongue: 'M 92,164 Q 130,156 168,152 Q 185,164 182,185 L 145,185 Q 115,172 92,164 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɒ', type: 'Vowel', voiced: true, word: 'hot', ipa: '/hɒt/', desc: 'Low Back Rounded Lax Vowel', tip: 'Lưỡi hạ thấp phía sau, môi hơi tròn nhẹ.', dot: [150, 150], tongue: 'M 92,162 Q 130,152 168,148 Q 185,164 182,185 L 145,185 Q 115,172 92,162 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɔː', type: 'Vowel', voiced: true, word: 'law', ipa: '/lɔː/', desc: 'Mid-Low Back Rounded Tense Vowel', tip: 'Lưỡi lùi sau ở độ cao trung bình-thấp, môi tròn rõ.', dot: [152, 138], tongue: 'M 92,158 Q 130,144 166,136 Q 185,155 182,185 L 145,185 Q 115,172 92,158 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ʊ', type: 'Vowel', voiced: true, word: 'put', ipa: '/pʊt/', desc: 'High-Mid Back Rounded Lax Vowel', tip: 'Cuống lưỡi nâng khá cao phía sau, môi tròn thả lỏng.', dot: [152, 126], tongue: 'M 92,156 Q 130,136 164,125 Q 185,150 182,185 L 145,185 Q 115,172 92,156 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'uː', type: 'Vowel', voiced: true, word: 'boot', ipa: '/buːt/', desc: 'High Back Rounded Tense Vowel', tip: 'Cuống lưỡi nâng cao sát ngạc mềm, môi chu tròn căng.', dot: [156, 118], tongue: 'M 92,155 Q 130,130 162,118 Q 185,145 182,185 L 145,185 Q 115,172 92,155 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ʌ', type: 'Vowel', voiced: true, word: 'cup', ipa: '/kʌp/', desc: 'Low-Mid Central Unrounded Lax Vowel', tip: 'Lưỡi đặt tự nhiên ở vùng trung tâm thấp, môi mở thoải mái.', dot: [128, 144], tongue: 'M 88,156 Q 125,142 166,150 Q 185,160 182,185 L 145,185 Q 115,172 88,156 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɜː', type: 'Vowel', voiced: true, word: 'bird', ipa: '/bɜːd/', desc: 'Mid Central Unrounded Tense Vowel', tip: 'Thân lưỡi nâng ở mức trung tâm giữa khoang miệng, kéo dài.', dot: [126, 134], tongue: 'M 88,150 Q 125,132 166,146 Q 185,160 182,185 L 145,185 Q 115,172 88,150 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ə', type: 'Vowel', voiced: true, word: 'about', ipa: '/əˈbaʊt/', desc: 'Mid Central Unrounded Lax Vowel (Schwa)', tip: 'Âm trung hòa không trọng âm phổ biến nhất tiếng Anh, lưỡi ở vị trí nghỉ.', dot: [126, 136], tongue: 'M 88,152 Q 125,135 166,148 Q 185,160 182,185 L 145,185 Q 115,172 88,152 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      // 8 Diphthongs
+      { sym: 'eɪ', type: 'Vowel', voiced: true, word: 'face', ipa: '/feɪs/', desc: 'Closing Diphthong (/e/ → /ɪ/)', tip: 'Lưỡi trượt từ vị trí nguyên âm giữa-trước /e/ lên cao-trước /ɪ/.', dot: [100, 126], tongue: 'M 84,142 Q 108,124 162,148 Q 185,160 182,185 L 145,185 Q 115,172 84,142 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'aɪ', type: 'Vowel', voiced: true, word: 'price', ipa: '/praɪs/', desc: 'Closing Diphthong (/a/ → /ɪ/)', tip: 'Miệng mở rộng ở /a/ rồi lưỡi trượt nhanh lên /ɪ/.', dot: [104, 134], tongue: 'M 84,148 Q 110,130 162,148 Q 185,160 182,185 L 145,185 Q 115,172 84,148 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɔɪ', type: 'Vowel', voiced: true, word: 'choice', ipa: '/tʃɔɪs/', desc: 'Closing Diphthong (/ɔ/ → /ɪ/)', tip: 'Bắt đầu môi tròn ở /ɔ/ sau đó dẹt môi trượt về /ɪ/.', dot: [124, 130], tongue: 'M 86,146 Q 120,128 164,144 Q 185,160 182,185 L 145,185 Q 115,172 86,146 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'əʊ', type: 'Vowel', voiced: true, word: 'goat', ipa: '/gəʊt/', desc: 'Closing Diphthong (/ə/ → /ʊ/)', tip: 'Bắt đầu ở trung tâm /ə/ rồi lùi lưỡi và tròn môi về /ʊ/.', dot: [142, 130], tongue: 'M 90,154 Q 128,136 164,128 Q 185,152 182,185 L 145,185 Q 115,172 90,154 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'aʊ', type: 'Vowel', voiced: true, word: 'mouth', ipa: '/maʊθ/', desc: 'Closing Diphthong (/a/ → /ʊ/)', tip: 'Mở rộng hàm ở /a/ rồi nâng cuống lưỡi và chu tròn môi ở /ʊ/.', dot: [144, 136], tongue: 'M 90,156 Q 128,140 164,132 Q 185,152 182,185 L 145,185 Q 115,172 90,156 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ɪə', type: 'Vowel', voiced: true, word: 'near', ipa: '/nɪə/', desc: 'Centering Diphthong (/ɪ/ → /ə/)', tip: 'Trượt từ nguyên âm trước /ɪ/ về vị trí trung tâm /ə/.', dot: [116, 130], tongue: 'M 86,146 Q 116,128 164,148 Q 185,160 182,185 L 145,185 Q 115,172 86,146 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'eə', type: 'Vowel', voiced: true, word: 'square', ipa: '/skweə/', desc: 'Centering Diphthong (/e/ → /ə/)', tip: 'Trượt từ /e/ về vị trí trung tâm thả lỏng /ə/.', dot: [118, 136], tongue: 'M 86,150 Q 118,134 164,148 Q 185,160 182,185 L 145,185 Q 115,172 86,150 Z', velum: 'M 155,104 Q 182,102 195,104' },
+      { sym: 'ʊə', type: 'Vowel', voiced: true, word: 'cure', ipa: '/kjʊə/', desc: 'Centering Diphthong (/ʊ/ → /ə/)', tip: 'Trượt từ nguyên âm tròn môi sau /ʊ/ về trung tâm /ə/.', dot: [138, 132], tongue: 'M 90,152 Q 128,136 164,136 Q 185,155 182,185 L 145,185 Q 115,172 90,152 Z', velum: 'M 155,104 Q 182,102 195,104' }
+    ];
+
+    function initPhoneticsLab() {
+      const consGrid = document.getElementById('consonantsGrid');
+      const vowGrid = document.getElementById('vowelsGrid');
+
+      const consonants = IPA_DATA.filter(i => i.type === 'Consonant');
+      const vowels = IPA_DATA.filter(i => i.type === 'Vowel');
+
+      consGrid.innerHTML = consonants.map(p => `
+        <button onclick="selectPhoneme('${p.sym}')" data-ipa="${p.sym}" class="ipa-btn p-2.5 rounded-xl academia-subtle hover:border-[#FF7EB6] transition text-center">
+          <div class="font-mono text-base sm:text-lg font-bold ${p.voiced ? 'text-[#FF7EB6]' : 'text-cyan-400'}">/${p.sym}/</div>
+          <div class="text-[11px] text-muted-theme mt-0.5">${p.word}</div>
+        </button>
+      `).join('');
+
+      vowGrid.innerHTML = vowels.map(p => `
+        <button onclick="selectPhoneme('${p.sym}')" data-ipa="${p.sym}" class="ipa-btn p-2.5 rounded-xl academia-subtle hover:border-amber-400 transition text-center">
+          <div class="font-mono text-base sm:text-lg font-bold text-amber-400">/${p.sym}/</div>
+          <div class="text-[11px] text-muted-theme mt-0.5">${p.word}</div>
+        </button>
+      `).join('');
+
+      selectPhoneme('ŋ', false);
+    }
+
+    function selectPhoneme(sym, autoSpeak = true) {
+      const item = IPA_DATA.find(p => p.sym === sym) || IPA_DATA[18];
+      state.currentPhoneme = item;
+
+      document.querySelectorAll('.ipa-btn').forEach(b => {
+        b.classList.toggle('ring-2', b.dataset.ipa === sym);
+        b.classList.toggle('ring-[#FF7EB6]', b.dataset.ipa === sym);
+      });
+
+      document.getElementById('ipaActiveType').textContent = `${item.type} • ${item.voiced ? 'Voiced (Hữu thanh)' : 'Voiceless (Vô thanh)'}`;
+      document.getElementById('ipaActiveSymbol').textContent = `/${item.sym}/`;
+      document.getElementById('ipaActiveWord').textContent = `${item.word} ${item.ipa}`;
+      document.getElementById('ipaActiveDesc').textContent = item.desc;
+      document.getElementById('ipaActiveTip').textContent = item.tip;
+
+      // Update SVG Vocal Tract
+      document.getElementById('svgTongue').setAttribute('d', item.tongue);
+      document.getElementById('svgVelum').setAttribute('d', item.velum);
+      document.getElementById('svgTargetDot').setAttribute('cx', item.dot[0]);
+      document.getElementById('svgTargetDot').setAttribute('cy', item.dot[1]);
+      document.getElementById('svgPulseOuter').setAttribute('cx', item.dot[0]);
+      document.getElementById('svgPulseOuter').setAttribute('cy', item.dot[1]);
+      document.getElementById('svgGlottis').setAttribute('fill', item.voiced ? '#FF7EB6' : '#475569');
+
+      // Update Cambridge & YouTube IPA Links
+      document.getElementById('cambridgeLink').href = `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(item.word)}`;
+      document.getElementById('youtubeIpaLink').href = `https://www.youtube.com/results?search_query=english+pronunciation+${encodeURIComponent(item.desc + ' ' + item.word)}+ipa`;
+
+      if (autoSpeak) speakCurrentPhoneme();
+    }
+
+    function speakCurrentPhoneme() {
+      if (!state.currentPhoneme || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(state.currentPhoneme.word);
+      utter.lang = 'en-US';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playWordSequence(ipaStr, seq, word) {
+      const banner = document.getElementById('sequenceBanner');
+      banner.textContent = `Đang mô phỏng chuỗi âm: ${word} ${ipaStr}`;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.8;
+        window.speechSynthesis.speak(u);
+      }
+      seq.forEach((s, i) => {
+        setTimeout(() => {
+          selectPhoneme(s, false);
+          if (i === seq.length - 1) {
+            setTimeout(() => { banner.textContent = ''; }, 1400);
+          }
+        }, i * 650);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. MORPHEME 3-TIER ANALYZER (WITH LECTURE WORD BANK & TREE SVG)
+    // -------------------------------------------------------------------------
+    const MORPHEME_DB = {
+      'unenlivened': {
+        word: 'unenlivened',
+        finalPos: 'Adjective',
+        root: 'live',
+        rootPos: 'Adjective / Verb',
+        morphemes: [
+          { text: 'un-', kind: 'Derivational Prefix', role: 'Phủ định (not)', free: false },
+          { text: 'en-', kind: 'Derivational Prefix', role: 'Biến Adj → Verb (make)', free: false },
+          { text: 'live', kind: 'Free Root', role: 'Lõi từ gốc', free: true },
+          { text: '-en', kind: 'Derivational Suffix', role: 'Biến Adj → Verb (enliven)', free: false },
+          { text: '-ed', kind: 'Inflectional Suffix', role: 'Quá khứ phân từ / Tính từ hóa', free: false }
+        ],
+        steps: ['live (Root)', 'en + live + en → enliven (V)', 'un + enliven → unenliven (V)', 'unenliven + ed → unenlivened (Adj)']
+      },
+      'endearment': {
+        word: 'Endearment',
+        finalPos: 'Noun',
+        root: 'dear',
+        rootPos: 'Adjective',
+        morphemes: [
+          { text: 'en-', kind: 'Derivational Prefix', role: 'Biến Adj → Verb (endear)', free: false },
+          { text: 'dear', kind: 'Free Root', role: 'Tính từ gốc (yêu quý)', free: true },
+          { text: '-ment', kind: 'Derivational Suffix', role: 'Danh từ hóa (Verb → Noun)', free: false }
+        ],
+        steps: ['dear (Adj - Root)', 'en + dear → endear (V)', 'endear + ment → Endearment (N)']
+      },
+      'befriended': {
+        word: 'befriended',
+        finalPos: 'Verb',
+        root: 'friend',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'be-', kind: 'Derivational Prefix', role: 'Động từ hóa (Noun → Verb)', free: false },
+          { text: 'friend', kind: 'Free Root', role: 'Danh từ gốc (bạn bè)', free: true },
+          { text: '-ed', kind: 'Inflectional Suffix', role: 'Thì quá khứ đơn (Past tense)', free: false }
+        ],
+        steps: ['friend (N - Root)', 'be + friend → befriend (V)', 'befriend + ed → befriended (V - Past)']
+      },
+      'beautiful': {
+        word: 'beautiful',
+        finalPos: 'Adjective',
+        root: 'beauty',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'beauti (beauty)', kind: 'Free Root', role: 'Danh từ gốc (vẻ đẹp)', free: true },
+          { text: '-ful', kind: 'Derivational Suffix', role: 'Tính từ hóa (Noun → Adj)', free: false }
+        ],
+        steps: ['beauty (N - Root)', 'beauty + ful → beautiful (Adj)']
+      },
+      'weaken': {
+        word: 'weaken',
+        finalPos: 'Verb',
+        root: 'weak',
+        rootPos: 'Adjective',
+        morphemes: [
+          { text: 'weak', kind: 'Free Root', role: 'Tính từ gốc (yếu)', free: true },
+          { text: '-en', kind: 'Derivational Suffix', role: 'Động từ hóa (Adj → Verb)', free: false }
+        ],
+        steps: ['weak (Adj - Root)', 'weak + en → weaken (V)']
+      },
+      'antedate': {
+        word: 'antedate',
+        finalPos: 'Verb',
+        root: 'date',
+        rootPos: 'Verb / Noun',
+        morphemes: [
+          { text: 'ante-', kind: 'Derivational Prefix', role: 'Tiền tố chỉ trước (before)', free: false },
+          { text: 'date', kind: 'Free Root', role: 'Từ gốc (ngày / ghi ngày)', free: true }
+        ],
+        steps: ['date (V - Root)', 'ante + date → antedate (V)']
+      },
+      'dog-eared': {
+        word: 'dog-eared',
+        finalPos: 'Adjective',
+        root: 'dog + ear',
+        rootPos: 'Noun + Noun (Compound)',
+        morphemes: [
+          { text: 'dog', kind: 'Free Root 1', role: 'Danh từ gốc 1', free: true },
+          { text: 'ear', kind: 'Free Root 2', role: 'Danh từ gốc 2', free: true },
+          { text: '-ed', kind: 'Derivational Suffix', role: 'Tính từ hóa (quăn góc trang sách)', free: false }
+        ],
+        steps: ['dog (N) + ear (N) → dog-ear (N)', 'dog-ear + ed → dog-eared (Adj)']
+      },
+      'fertilizer': {
+        word: 'fertilizer',
+        finalPos: 'Noun',
+        root: 'fertile',
+        rootPos: 'Adjective',
+        morphemes: [
+          { text: 'fertil(e)', kind: 'Free Root', role: 'Tính từ gốc (màu mỡ)', free: true },
+          { text: '-ize', kind: 'Derivational Suffix', role: 'Động từ hóa (Adj → Verb)', free: false },
+          { text: '-er', kind: 'Derivational Suffix', role: 'Danh từ chỉ công cụ/chất (Verb → Noun)', free: false }
+        ],
+        steps: ['fertile (Adj - Root)', 'fertile + ize → fertilize (V)', 'fertilize + er → fertilizer (N)']
+      },
+      'holidays': {
+        word: 'holidays',
+        finalPos: 'Noun',
+        root: 'holy + day',
+        rootPos: 'Adjective + Noun',
+        morphemes: [
+          { text: 'holi (holy)', kind: 'Free Root 1', role: 'Tính từ gốc (thiêng liêng)', free: true },
+          { text: 'day', kind: 'Free Root 2', role: 'Danh từ gốc (ngày)', free: true },
+          { text: '-s', kind: 'Inflectional Suffix', role: 'Hậu tố số nhiều (Plural)', free: false }
+        ],
+        steps: ['holy (Adj) + day (N) → holiday (N)', 'holiday + s → holidays (N - Plural)']
+      },
+      'hygiene': {
+        word: 'hygiene',
+        finalPos: 'Noun',
+        root: 'hygiene',
+        rootPos: 'Noun (Monomorphemic)',
+        morphemes: [
+          { text: 'hygiene', kind: 'Free Root (Single Morpheme)', role: 'Từ đơn vị duy nhất (không tách được)', free: true }
+        ],
+        steps: ['hygiene (N - 1 Free Morpheme)']
+      },
+      'miniskirt': {
+        word: 'miniskirt',
+        finalPos: 'Noun',
+        root: 'skirt',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'mini-', kind: 'Derivational Prefix', role: 'Tiền tố kích thước nhỏ', free: false },
+          { text: 'skirt', kind: 'Free Root', role: 'Danh từ gốc (váy)', free: true }
+        ],
+        steps: ['skirt (N - Root)', 'mini + skirt → miniskirt (N)']
+      },
+      'foolishly': {
+        word: 'foolishly',
+        finalPos: 'Adverb',
+        root: 'fool',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'fool', kind: 'Free Root', role: 'Danh từ gốc', free: true },
+          { text: '-ish', kind: 'Derivational Suffix', role: 'Tính từ hóa (Noun → Adj)', free: false },
+          { text: '-ly', kind: 'Derivational Suffix', role: 'Trạng từ hóa (Adj → Adv)', free: false }
+        ],
+        steps: ['fool (N - Root)', 'fool + ish → foolish (Adj)', 'foolish + ly → foolishly (Adv)']
+      },
+      'enlighten': {
+        word: 'enlighten',
+        finalPos: 'Verb',
+        root: 'light',
+        rootPos: 'Noun / Adjective',
+        morphemes: [
+          { text: 'en-', kind: 'Derivational Prefix', role: 'Tiền tố gây khiến (make)', free: false },
+          { text: 'light', kind: 'Free Root', role: 'Từ gốc (ánh sáng)', free: true },
+          { text: '-en', kind: 'Derivational Suffix', role: 'Động từ hóa (Verb-forming)', free: false }
+        ],
+        steps: ['light (N - Root)', 'light + en → lighten (V)', 'en + lighten → enlighten (V)']
+      },
+      'unlikely': {
+        word: 'unlikely',
+        finalPos: 'Adjective',
+        root: 'like',
+        rootPos: 'Adjective / Verb',
+        morphemes: [
+          { text: 'un-', kind: 'Derivational Prefix', role: 'Phủ định tính từ (not)', free: false },
+          { text: 'like', kind: 'Free Root', role: 'Gốc từ', free: true },
+          { text: '-ly', kind: 'Derivational Suffix', role: 'Tạo tính từ (likely - Adj)', free: false }
+        ],
+        steps: ['like (Root)', 'like + ly → likely (Adj)', 'un + likely → unlikely (Adj)']
+      },
+      'falsify': {
+        word: 'falsify',
+        finalPos: 'Verb',
+        root: 'false',
+        rootPos: 'Adjective',
+        morphemes: [
+          { text: 'fals(e)', kind: 'Free Root', role: 'Tính từ gốc (sai)', free: true },
+          { text: '-ify', kind: 'Derivational Suffix', role: 'Động từ hóa (Adj → Verb)', free: false }
+        ],
+        steps: ['false (Adj - Root)', 'false + ify → falsify (V)']
+      },
+      'unsystematically': {
+        word: 'unsystematically',
+        finalPos: 'Adverb',
+        root: 'system',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'un-', kind: 'Derivational Prefix', role: 'Phủ định tính từ (Adj → Adj)', free: false },
+          { text: 'system', kind: 'Free Root', role: 'Danh từ gốc (hệ thống)', free: true },
+          { text: '-atic', kind: 'Derivational Suffix', role: 'Tính từ hóa (Noun → Adj)', free: false },
+          { text: '-al', kind: 'Derivational Suffix', role: 'Mở rộng tính từ (Adj → Adj)', free: false },
+          { text: '-ly', kind: 'Derivational Suffix', role: 'Trạng từ hóa (Adj → Adv)', free: false }
+        ],
+        steps: ['system (N)', 'system + atic → systematic (Adj)', 'systematic + al → systematical (Adj)', 'un + systematical → unsystematical (Adj)', 'unsystematical + ly → unsystematically (Adv)']
+      },
+      'refinalizes': {
+        word: 'refinalizes',
+        finalPos: 'Verb',
+        root: 'final',
+        rootPos: 'Adjective',
+        morphemes: [
+          { text: 're-', kind: 'Derivational Prefix', role: 'Lặp lại hành động (V → V)', free: false },
+          { text: 'final', kind: 'Free Root', role: 'Tính từ gốc (cuối cùng)', free: true },
+          { text: '-ize', kind: 'Derivational Suffix', role: 'Động từ hóa (Adj → V)', free: false },
+          { text: '-s', kind: 'Inflectional Suffix', role: 'Chia ngôi 3 số ít hiện tại đơn (V → V)', free: false }
+        ],
+        steps: ['final (Adj)', 'final + ize → finalize (V)', 're + finalize → refinalize (V)', 'refinalize + s → refinalizes (V - 3rd Sg)']
+      },
+      'unlockable': {
+        word: 'unlockable',
+        finalPos: 'Adjective (Ambiguous)',
+        root: 'lock',
+        rootPos: 'Verb',
+        morphemes: [
+          { text: 'un-', kind: 'Derivational Prefix', role: 'Phủ định Adj (not) HOẶC đảo hành động V (reverse)', free: false },
+          { text: 'lock', kind: 'Free Root', role: 'Động từ gốc (khóa)', free: true },
+          { text: '-able', kind: 'Derivational Suffix', role: 'Tính từ hóa (có thể được)', free: false }
+        ],
+        steps: ['Cách 1: [un + [lock + able]] = không thể khóa được', 'Cách 2: [[un + lock] + able] = có thể mở khóa được']
+      },
+      'selfishness': {
+        word: 'selfishness',
+        finalPos: 'Noun',
+        root: 'self',
+        rootPos: 'Noun',
+        morphemes: [
+          { text: 'self', kind: 'Free Root', role: 'Danh từ gốc (bản thân)', free: true },
+          { text: '-ish', kind: 'Derivational Suffix', role: 'Tính từ hóa (Noun → Adj)', free: false },
+          { text: '-ness', kind: 'Derivational Suffix', role: 'Danh từ hóa (Adj → Noun)', free: false }
+        ],
+        steps: ['self (N)', 'self + ish → selfish (Adj)', 'selfish + ness → selfishness (N)']
+      }
+    };
+
+    function initMorphemePresets() {
+      const container = document.getElementById('lectureMorphemePresets');
+      container.innerHTML = Object.keys(MORPHEME_DB).map(key => {
+        const item = MORPHEME_DB[key];
+        return `<button onclick="selectMorphemePreset('${key}')" class="px-2.5 py-1 rounded-lg academia-subtle hover:border-[#FF7EB6] font-mono text-xs transition">${item.word}</button>`;
+      }).join('');
+    }
+
+    function selectMorphemePreset(key) {
+      document.getElementById('morphemeWordInput').value = MORPHEME_DB[key].word;
+      analyzeMorphemeWord();
+    }
+
+    function setMorphMode(mode) {
+      state.morphMode = mode;
+      document.getElementById('morphStudyModeBtn').className = mode === 'study'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FF7EB6] text-slate-950'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold academia-subtle';
+      document.getElementById('morphQuizModeBtn').className = mode === 'quiz'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FF7EB6] text-slate-950'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold academia-subtle';
+      document.getElementById('morphQuizPanel').classList.toggle('hidden', mode !== 'quiz');
+      analyzeMorphemeWord();
+    }
+
+    function heuristicMorphemeParse(rawWord) {
+      const w = rawWord.trim();
+      const lower = w.toLowerCase();
+      if (MORPHEME_DB[lower]) return MORPHEME_DB[lower];
+
+      // Smart rule-based fallback for arbitrary words
+      let stem = lower;
+      const prefixes = ['un', 're', 'dis', 'pre', 'mis', 'anti', 'over', 'under', 'non', 'in', 'im', 'il', 'ir'];
+      const suffixes = [
+        { s: 'lessly', k: 'Derivational Suffix', r: 'Trạng từ hóa', pos: 'Adverb' },
+        { s: 'fully', k: 'Derivational Suffix', r: 'Trạng từ hóa', pos: 'Adverb' },
+        { s: 'ness', k: 'Derivational Suffix', r: 'Danh từ hóa (Adj → N)', pos: 'Noun' },
+        { s: 'ment', k: 'Derivational Suffix', r: 'Danh từ hóa (V → N)', pos: 'Noun' },
+        { s: 'tion', k: 'Derivational Suffix', r: 'Danh từ hóa (V → N)', pos: 'Noun' },
+        { s: 'able', k: 'Derivational Suffix', r: 'Tính từ hóa (V → Adj)', pos: 'Adjective' },
+        { s: 'less', k: 'Derivational Suffix', r: 'Tính từ phủ định (N → Adj)', pos: 'Adjective' },
+        { s: 'ful', k: 'Derivational Suffix', r: 'Tính từ hóa (N → Adj)', pos: 'Adjective' },
+        { s: 'ly', k: 'Derivational Suffix', r: 'Trạng từ hóa (Adj → Adv)', pos: 'Adverb' },
+        { s: 'er', k: 'Derivational / Inflectional Suffix', r: 'Danh từ tác thể hoặc So sánh hơn', pos: 'Noun / Adj' },
+        { s: 'est', k: 'Inflectional Suffix', r: 'So sánh nhất', pos: 'Adjective' },
+        { s: 'ing', k: 'Inflectional Suffix', r: 'Hiện tại phân từ', pos: 'Verb / Adj' },
+        { s: 'ed', k: 'Inflectional Suffix', r: 'Quá khứ / Quá khứ phân từ', pos: 'Verb / Adj' },
+        { s: 's', k: 'Inflectional Suffix', r: 'Số nhiều N hoặc Ngôi 3 số ít V', pos: 'Noun / Verb' }
+      ];
+
+      const foundPre = [];
+      for (const p of prefixes) {
+        if (stem.startsWith(p) && stem.length - p.length >= 3) {
+          foundPre.push({ text: p + '-', kind: 'Derivational Prefix', role: 'Tiền tố phái sinh', free: false });
+          stem = stem.slice(p.length);
+          break;
+        }
+      }
+
+      const foundSuf = [];
+      let finalPos = 'Noun / Verb';
+      for (let pass = 0; pass < 2; pass++) {
+        for (const sf of suffixes) {
+          if (stem.endsWith(sf.s) && stem.length - sf.s.length >= 3) {
+            foundSuf.unshift({ text: '-' + sf.s, kind: sf.k, role: sf.r, free: false });
+            if (pass === 0) finalPos = sf.pos;
+            stem = stem.slice(0, -sf.s.length);
+            break;
+          }
+        }
+      }
+
+      const morphemes = [
+        ...foundPre,
+        { text: stem, kind: 'Free Root', role: 'Gốc từ trung tâm', free: true },
+        ...foundSuf
+      ];
+
+      return {
+        word: w,
+        finalPos,
+        root: stem,
+        rootPos: 'Root',
+        morphemes,
+        steps: [`Root: ${stem}`, ...morphemes.filter(m => !m.free).map(m => `Gắn phụ tố ${m.text} (${m.kind})`), `Từ hoàn chỉnh: ${w} (${finalPos})`]
+      };
+    }
+
+    function analyzeMorphemeWord() {
+      const raw = document.getElementById('morphemeWordInput').value.trim() || 'unenlivened';
+      const data = heuristicMorphemeParse(raw);
+      state.currentMorphData = data;
+      document.getElementById('morphQuizTarget').textContent = data.word;
+      document.getElementById('morphQuizFeedback').textContent = '';
+
+      const out = document.getElementById('morphemeAnalysisOutput');
+      if (state.morphMode === 'quiz') {
+        out.innerHTML = `
+          <div class="lg:col-span-12 academia-subtle rounded-2xl p-6 text-center">
+            <p class="text-sm text-muted-theme">Đang ở <strong>Chế độ Tự thử sức</strong>. Hãy điền số lượng hình vị, gốc từ và từ loại cuối cùng của từ <span class="font-mono font-bold text-[#FF7EB6]">"${data.word}"</span> ở khung phía trên rồi nhấn <em>Kiểm tra đáp án</em>!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const derivCount = data.morphemes.filter(m => m.kind.includes('Derivational')).length;
+      const inflCount = data.morphemes.filter(m => m.kind.includes('Inflectional')).length;
+      const freeCount = data.morphemes.filter(m => m.free).length;
+
+      // Build Hierarchical SVG Tree for the Word
+      const n = data.morphemes.length;
+      const width = Math.max(360, n * 95);
+      const height = 190;
+      const leafXs = data.morphemes.map((_, i) => ((i + 1) * width) / (n + 1));
+
+      let svgLines = '';
+      let svgNodes = '';
+      const topX = width / 2;
+      const topY = 28;
+      const leafY = 148;
+
+      leafXs.forEach((lx, i) => {
+        const m = data.morphemes[i];
+        const color = m.free ? '#10B981' : (m.kind.includes('Inflectional') ? '#F59E0B' : '#FF7EB6');
+        svgLines += `<line x1="${topX}" y1="${topY + 12}" x2="${lx}" y2="${leafY - 14}" stroke="#475569" stroke-width="2" />`;
+        svgNodes += `
+          <rect x="${lx - 36}" y="${leafY - 14}" width="72" height="26" rx="8" fill="#1E1E2E" stroke="${color}" stroke-width="1.8"/>
+          <text x="${lx}" y="${leafY + 3}" text-anchor="middle" fill="${color}" font-family="JetBrains Mono" font-size="12" font-weight="bold">${m.text}</text>
+          <text x="${lx}" y="${leafY + 26}" text-anchor="middle" fill="#94A3B8" font-family="Space Grotesk" font-size="9.5">${m.free ? 'Free Root' : (m.kind.includes('Inflectional') ? 'Inflectional' : 'Derivational')}</text>
+        `;
+      });
+
+      const treeSvg = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto max-h-[210px]">
+          ${svgLines}
+          <rect x="${topX - 68}" y="${topY - 14}" width="136" height="26" rx="8" fill="#2A1B3D" stroke="#A855F7" stroke-width="2"/>
+          <text x="${topX}" y="${topY + 3}" text-anchor="middle" fill="#F3E8FF" font-family="JetBrains Mono" font-size="12" font-weight="bold">${data.word} (${data.finalPos})</text>
+          ${svgNodes}
+        </svg>
+      `;
+
+      out.innerHTML = `
+        <!-- Tier 1: Hierarchical Tree -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#0D0D15] border border-slate-800 p-4 flex flex-col justify-between">
+          <div class="text-xs font-mono uppercase text-purple-400 mb-2">Tầng 1 • Sơ đồ Cấu trúc Tầng bậc</div>
+          ${treeSvg}
+          <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
+            ${data.steps.map((s, idx) => `<div>Bước ${idx + 1}: ${s}</div>`).join('')}
+          </div>
+        </div>
+
+        <!-- Tier 2: Morpheme Cards -->
+        <div class="lg:col-span-4 academia-subtle rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-mono uppercase text-[#FF7EB6]">Tầng 2 • Phân rã từng Hình vị (${n} Morphemes)</div>
+          <div class="space-y-2">
+            ${data.morphemes.map(m => `
+              <div class="p-2.5 rounded-xl academia-card flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono font-bold text-sm ${m.free ? 'text-emerald-400' : (m.kind.includes('Inflectional') ? 'text-amber-400' : 'text-[#FF7EB6]')}">${m.text}</span>
+                  <div class="text-[11px] text-muted-theme">${m.role}</div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded academia-subtle text-right">${m.kind}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Tier 3: 4 Exam Criteria Checklist -->
+        <div class="lg:col-span-3 academia-subtle rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-mono uppercase text-cyan-400">Tầng 3 • 4 Tiêu chí Đề thi</div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl academia-card">
+              <div class="text-muted-theme">1. Tổng số hình vị:</div>
+              <div class="font-mono font-bold text-base text-[#FF7EB6]">${n} morphemes</div>
+            </div>
+            <div class="p-2.5 rounded-xl academia-card">
+              <div class="text-muted-theme">2. Gốc từ (Root):</div>
+              <div class="font-mono font-bold text-sm text-emerald-400">${data.root} (${data.rootPos})</div>
+            </div>
+            <div class="p-2.5 rounded-xl academia-card">
+              <div class="text-muted-theme">3. Phân loại hình vị:</div>
+              <div class="font-semibold mt-0.5">${freeCount} Free • ${derivCount} Derivational • ${inflCount} Inflectional</div>
+            </div>
+            <div class="p-2.5 rounded-xl academia-card">
+              <div class="text-muted-theme">4. Từ loại cuối (Final POS):</div>
+              <div class="font-bold text-cyan-400">${data.finalPos}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMorphemeQuiz() {
+      const d = state.currentMorphData;
+      const c = parseInt(document.getElementById('quizMorphCount').value, 10);
+      const r = document.getElementById('quizMorphRoot').value.trim().toLowerCase();
+      const p = document.getElementById('quizMorphPos').value;
+      const fb = document.getElementById('morphQuizFeedback');
+
+      const countOk = c === d.morphemes.length;
+      const rootOk = d.root.toLowerCase().includes(r) && r.length >= 2;
+      const posOk = !p || d.finalPos.toLowerCase().includes(p.toLowerCase());
+
+      if (countOk && rootOk && posOk) {
+        fb.className = 'text-xs font-bold text-emerald-400';
+        fb.textContent = `✓ Xuất sắc! "${d.word}" có ${d.morphemes.length} hình vị, gốc "${d.root}", từ loại ${d.finalPos}.`;
+        addXp(15, `Tách chuẩn từ "${d.word}"`);
+      } else {
+        fb.className = 'text-xs font-bold text-rose-400';
+        fb.textContent = `✗ Chưa chính xác. Đáp án chuẩn: ${d.morphemes.length} hình vị | Root: "${d.root}" | POS: ${d.finalPos}.`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. DYNAMIC SYNTAX TREE GENERATOR (SUPPORTS SIMPLE + PP + EMBEDDED CP -> C S)
+    // -------------------------------------------------------------------------
+    const SYNTAX_PRESETS = [
+      { label: 'BTVN Cô Nhung (CP): The little boy said that his mother bought a new car', sentence: 'The little boy said that his mother bought a new car' },
+      { label: 'Slide Cô Nhung (CP): The professor said that the student passed the exam', sentence: 'The professor said that the student passed the exam' },
+      { label: 'Mơ hồ PP: The boy saw the man with the telescope', sentence: 'The boy saw the man with the telescope' },
+      { label: 'Câu đơn + PP: The girl put the book on the table', sentence: 'The girl put the book on the table' },
+      { label: 'Chủ ngữ dài: The smart student read a very interesting book', sentence: 'The smart student read a very interesting book' }
+    ];
+
+    const LEXICON_POS = {
+      the: 'Det', a: 'Det', an: 'Det', this: 'Det', that: 'Det', his: 'Det', her: 'Det', my: 'Det', their: 'Det',
+      little: 'Adj', smart: 'Adj', new: 'Adj', old: 'Adj', young: 'Adj', beautiful: 'Adj', interesting: 'Adj', big: 'Adj', small: 'Adj',
+      boy: 'N', mother: 'N', car: 'N', professor: 'N', student: 'N', exam: 'N', man: 'N', telescope: 'N', girl: 'N', book: 'N', table: 'N', dog: 'N', cat: 'N', teacher: 'N',
+      said: 'V', bought: 'V', passed: 'V', saw: 'V', put: 'V', read: 'V', chased: 'V', kicked: 'V', knows: 'V', thinks: 'V',
+      with: 'P', on: 'P', in: 'P', under: 'P', of: 'P', to: 'P', from: 'P',
+      very: 'Adv', quickly: 'Adv', furiously: 'Adv'
+    };
+
+    function initSyntaxPresets() {
+      const box = document.getElementById('syntaxPresetsContainer');
+      box.innerHTML = SYNTAX_PRESETS.map((p, idx) => `
+        <button onclick="loadSyntaxPreset(${idx})" class="px-2.5 py-1 rounded-lg academia-subtle hover:border-cyan-400 text-xs transition text-left">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    function loadSyntaxPreset(idx) {
+      document.getElementById('syntaxSentenceInput').value = SYNTAX_PRESETS[idx].sentence;
+      tokenizeSyntaxSentence();
+    }
+
+    function tokenizeSyntaxSentence() {
+      const raw = document.getElementById('syntaxSentenceInput').value.trim();
+      const words = raw.split(/\s+/).filter(Boolean);
+      state.syntaxTokens = words.map((w, i) => {
+        const clean = w.toLowerCase().replace(/[^a-z'-]/g, '');
+        let pos = LEXICON_POS[clean] || 'N';
+        // Context-sensitive disambiguation for "that": Complementizer C after V (said/thinks/knows)
+        if (clean === 'that' && i > 0) {
+          const prevClean = words[i - 1].toLowerCase().replace(/[^a-z'-]/g, '');
+          if (LEXICON_POS[prevClean] === 'V') pos = 'C';
+        }
+        return { word: w, pos };
+      });
+
+      const hasPpObj = state.syntaxTokens.some(t => t.pos === 'P') && state.syntaxTokens.filter(t => t.pos === 'V').length === 1;
+      document.getElementById('ppAttachmentToggleBox').classList.toggle('hidden', !hasPpObj);
+
+      renderTokenEditor();
+      renderSyntaxTree();
+    }
+
+    function setAmbiguityMode(mode) {
+      state.ambiguityMode = mode;
+      document.getElementById('ambVpBtn').className = mode === 'vp'
+        ? 'px-2.5 py-1 rounded-lg bg-[#FF7EB6] text-slate-950 font-bold'
+        : 'px-2.5 py-1 rounded-lg academia-card font-semibold';
+      document.getElementById('ambNpBtn').className = mode === 'np'
+        ? 'px-2.5 py-1 rounded-lg bg-[#FF7EB6] text-slate-950 font-bold'
+        : 'px-2.5 py-1 rounded-lg academia-card font-semibold';
+      renderSyntaxTree();
+    }
+
+    function renderTokenEditor() {
+      const editor = document.getElementById('tokenTagEditor');
+      const tags = ['Det', 'Adj', 'N', 'V', 'Adv', 'P', 'C', 'Aux'];
+      editor.innerHTML = state.syntaxTokens.map((tok, idx) => `
+        <div class="academia-card px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs">
+          <span class="font-mono font-bold">${tok.word}</span>
+          <select onchange="updateTokenPos(${idx}, this.value)" class="bg-transparent border border-theme rounded px-1 py-0.5 font-mono text-[11px] text-cyan-400 focus:outline-none">
+            ${tags.map(t => `<option value="${t}" ${tok.pos === t ? 'selected' : ''} class="bg-slate-900 text-white">${t}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function updateTokenPos(idx, newPos) {
+      state.syntaxTokens[idx].pos = newPos;
+      renderSyntaxTree();
+    }
+
+    // Recursive Phrase Structure Parser supporting S -> NP VP, NP -> (Det) (AP) N (PP), VP -> V (NP) (PP) | V CP, CP -> C S
+    function parseNp(tokens, start) {
+      let i = start;
+      const children = [];
+      if (i < tokens.length && tokens[i].pos === 'Det') {
+        children.push({ label: 'Det', word: tokens[i].word });
+        i++;
+      }
+      while (i < tokens.length && (tokens[i].pos === 'Adj' || tokens[i].pos === 'Adv')) {
+        if (tokens[i].pos === 'Adv' && i + 1 < tokens.length && tokens[i + 1].pos === 'Adj') {
+          children.push({
+            label: 'AP',
+            children: [
+              { label: 'Adv', word: tokens[i].word },
+              { label: 'Adj', word: tokens[i + 1].word }
+            ]
+          });
+          i += 2;
+        } else {
+          children.push({ label: 'AP', children: [{ label: tokens[i].pos, word: tokens[i].word }] });
+          i++;
+        }
+      }
+      if (i < tokens.length && tokens[i].pos === 'N') {
+        children.push({ label: 'N', word: tokens[i].word });
+        i++;
+      } else if (children.length === 0 && i < tokens.length) {
+        children.push({ label: tokens[i].pos, word: tokens[i].word });
+        i++;
+      }
+      return { node: { label: 'NP', children }, next: i };
+    }
+
+    function parsePp(tokens, start) {
+      if (start < tokens.length && tokens[start].pos === 'P') {
+        const pNode = { label: 'P', word: tokens[start].word };
+        const npRes = parseNp(tokens, start + 1);
+        return { node: { label: 'PP', children: [pNode, npRes.node] }, next: npRes.next };
+      }
+      return null;
+    }
+
+    function parseClause(tokens, start) {
+      const subjRes = parseNp(tokens, start);
+      let i = subjRes.next;
+      const vpChildren = [];
+
+      if (i < tokens.length && (tokens[i].pos === 'Aux')) {
+        vpChildren.push({ label: 'Aux', word: tokens[i].word });
+        i++;
+      }
+      if (i < tokens.length && tokens[i].pos === 'V') {
+        vpChildren.push({ label: 'V', word: tokens[i].word });
+        i++;
+      }
+
+      // Check for Complementizer Clause: CP -> C S
+      if (i < tokens.length && tokens[i].pos === 'C') {
+        const cNode = { label: 'C', word: tokens[i].word };
+        const embeddedS = parseClause(tokens, i + 1);
+        const cpNode = { label: 'CP', children: [cNode, embeddedS.node] };
+        vpChildren.push(cpNode);
+        i = embeddedS.next;
+      } else {
+        // Direct Object NP
+        if (i < tokens.length && tokens[i].pos !== 'P') {
+          const objRes = parseNp(tokens, i);
+          vpChildren.push(objRes.node);
+          i = objRes.next;
+        }
+        // Optional PP
+        if (i < tokens.length && tokens[i].pos === 'P') {
+          const ppRes = parsePp(tokens, i);
+          if (ppRes) {
+            if (state.ambiguityMode === 'np' && vpChildren.length > 0 && vpChildren[vpChildren.length - 1].label === 'NP') {
+              vpChildren[vpChildren.length - 1].children.push(ppRes.node);
+            } else {
+              vpChildren.push(ppRes.node);
+            }
+            i = ppRes.next;
+          }
+        }
+      }
+
+      return {
+        node: {
+          label: 'S',
+          children: [subjRes.node, { label: 'VP', children: vpChildren }]
+        },
+        next: i
+      };
+    }
+
+    function renderSyntaxTree() {
+      const svg = document.getElementById('syntaxTreeSvg');
+      const psrList = document.getElementById('extractedPsrList');
+      if (state.syntaxTokens.length === 0) {
+        svg.innerHTML = '';
+        psrList.innerHTML = '';
+        return;
+      }
+
+      const treeRoot = parseClause(state.syntaxTokens, 0).node;
+      const rulesSet = new Set();
+
+      // Compute leaf positions
+      let leafCounter = 0;
+      const leafSpacing = 86;
+      const levelHeight = 62;
+
+      function assignLayout(node, depth) {
+        node.depth = depth;
+        if (!node.children || node.children.length === 0) {
+          node.x = 55 + leafCounter * leafSpacing;
+          leafCounter++;
+          return node.x;
+        }
+        rulesSet.add(`${node.label} → ${node.children.map(c => c.label).join(' ')}`);
+        const xs = node.children.map(c => assignLayout(c, depth + 1));
+        node.x = (Math.min(...xs) + Math.max(...xs)) / 2;
+        return node.x;
+      }
+
+      assignLayout(treeRoot, 0);
+
+      function getMaxDepth(node) {
+        if (!node.children || node.children.length === 0) return node.depth;
+        return Math.max(...node.children.map(getMaxDepth));
+      }
+
+      const maxDepth = getMaxDepth(treeRoot);
+      const totalW = Math.max(520, leafCounter * leafSpacing + 40);
+      const totalH = (maxDepth + 1) * levelHeight + 65;
+      svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
+
+      let linesSvg = '';
+      let nodesSvg = '';
+
+      const nodeColor = (lbl) => {
+        if (lbl === 'S') return '#FF7EB6';
+        if (lbl === 'CP' || lbl === 'C') return '#22D3EE';
+        if (lbl === 'NP' || lbl === 'N') return '#A855F7';
+        if (lbl === 'VP' || lbl === 'V') return '#10B981';
+        if (lbl === 'PP' || lbl === 'P') return '#F59E0B';
+        return '#94A3B8';
+      };
+
+      function drawNode(node) {
+        const y = 26 + node.depth * levelHeight;
+        const col = nodeColor(node.label);
+
+        if (node.children && node.children.length > 0) {
+          node.children.forEach(c => {
+            const cy = 26 + c.depth * levelHeight;
+            linesSvg += `<line x1="${node.x}" y1="${y + 11}" x2="${c.x}" y2="${cy - 12}" stroke="#475569" stroke-width="1.8" />`;
+            drawNode(c);
+          });
+        } else if (node.word) {
+          const wordY = y + 34;
+          linesSvg += `<line x1="${node.x}" y1="${y + 11}" x2="${node.x}" y2="${wordY - 11}" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 2" />`;
+          nodesSvg += `<text x="${node.x}" y="${wordY + 3}" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="12" font-weight="bold">${node.word}</text>`;
+        }
+
+        nodesSvg += `
+          <rect x="${node.x - 22}" y="${y - 11}" width="44" height="22" rx="6" fill="#161622" stroke="${col}" stroke-width="1.8" />
+          <text x="${node.x}" y="${y + 4}" text-anchor="middle" fill="${col}" font-family="JetBrains Mono" font-size="11.5" font-weight="bold">${node.label}</text>
+        `;
+      }
+
+      drawNode(treeRoot);
+      svg.innerHTML = linesSvg + nodesSvg;
+
+      psrList.innerHTML = Array.from(rulesSet).map(r => `
+        <li class="px-2.5 py-1.5 rounded-lg academia-card text-cyan-300">${r}</li>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. FLASHCARDS ENGINE (52 CARDS ACROSS ALL 6 CHAPTERS, 4 MODES)
+    // -------------------------------------------------------------------------
+    const FLASHCARDS = [
+      { ch: 1, q: 'Linguistic Sign (Signifier vs. Signified)', a: 'Khái niệm của Ferdinand de Saussure: Signifier (Cái biểu đạt) là hình ảnh âm thanh/chữ viết; Signified (Cái được biểu đạt) là khái niệm tinh thần.' },
+      { ch: 1, q: 'Arbitrariness (Tính võ đoán)', a: 'Không có mối liên hệ tự nhiên tất yếu nào giữa hình thức âm thanh (Signifier) và ý nghĩa khái niệm (Signified), trừ từ tượng thanh.' },
+      { ch: 1, q: 'Recursion (Tính đệ quy)', a: 'Khả năng lồng ghép vô hạn một cấu trúc ngữ pháp vào bên trong một cấu trúc cùng loại (ví dụ: mệnh đề quan hệ lồng nhau).' },
+      { ch: 1, q: 'Displacement (Tính di chuyển)', a: 'Đặc trưng cho phép ngôn ngữ loài người nói về quá khứ, tương lai, sự vật vắng mặt hoặc thế giới giả tưởng.' },
+      { ch: 1, q: 'Competence vs. Performance', a: 'Competence (Ngữ năng): tri thức ngữ pháp tiềm ẩn trong tâm trí; Performance (Ngữ thi): việc sử dụng thực tế trong giao tiếp.' },
+      { ch: 1, q: 'Descriptive vs. Prescriptive Grammar', a: 'Descriptive mô tả khách quan cách người bản ngữ thực sự nói; Prescriptive đặt ra quy tắc chuẩn mực ép buộc phải tuân theo.' },
+      { ch: 2, q: 'Phoneme vs. Allophone', a: 'Phoneme (/p/) là âm vị trừu tượng khu biệt nghĩa; Allophone ([pʰ], [p]) là biến thể phát âm theo chu cảnh không làm đổi nghĩa từ.' },
+      { ch: 2, q: 'Minimal Pair (Cặp tối thiểu)', a: 'Hai từ khác nghĩa, cùng số lượng âm và chỉ khác nhau đúng 1 âm vị ở cùng vị trí (ví dụ: sip /sɪp/ vs. zip /zɪp/).' },
+      { ch: 2, q: 'Complementary Distribution', a: 'Phân bố bổ sung: Hai biến thể âm vị xuất hiện ở các môi trường ngữ âm loại trừ lẫn nhau (vd: [pʰ] đầu âm tiết nhấn vs. [p] sau /s/).' },
+      { ch: 2, q: 'Velar Nasal /ŋ/', a: 'Phụ âm mũi ngạc mềm hữu thanh, cuống lưỡi chạm ngạc mềm và hơi thoát qua khoang mũi (ví dụ: sing /sɪŋ/).' },
+      { ch: 2, q: 'Sibilants (Âm xuýt)', a: 'Nhóm 6 phụ âm xát/tắc-xát tần số cao: /s, z, ʃ, ʒ, tʃ, dʒ/, quyết định biến thể số nhiều [-əz].' },
+      { ch: 2, q: 'Schwa /ə/', a: 'Nguyên âm trung tâm, độ cao trung bình, thả lỏng, không tròn môi (Mid Central Unrounded Lax Vowel), xuất hiện ở âm tiết không trọng âm.' },
+      { ch: 3, q: 'Content Words vs. Function Words', a: 'Content words (Open class: N, V, Adj, Adv) mang nghĩa từ vựng; Function words (Closed class: Det, P, Conj, Pron, Aux) mang chức năng ngữ pháp.' },
+      { ch: 3, q: 'Bound Roots (Gốc từ ràng buộc)', a: 'Gốc từ mang nghĩa cốt lõi nhưng không đứng độc lập được trong tiếng Anh hiện đại: -ceive (receive), -mit (permit), -fer (refer).' },
+      { ch: 3, q: '8 Inflectional Morphemes', a: 'Gồm: -s (số nhiều N), -\'s (sở hữu N), -s (ngôi 3 số ít V), -ed (quá khứ V), -ing (tiếp diễn V), -en (quá khứ phân từ V), -er (so sánh hơn), -est (so sánh nhất).' },
+      { ch: 3, q: 'Thứ tự gắn phụ tố (Affix Ordering)', a: 'Derivational morphemes (phái sinh) luôn gắn vào gốc từ TRƯỚC Inflectional morphemes (biến hình). Ví dụ: refinalizes = re + final + ize + s.' },
+      { ch: 3, q: 'Allomorphs của số nhiều {-s}', a: '[-z] sau hữu thanh không xuýt (dogs); [-s] sau vô thanh không xuýt (cats); [-əz] sau âm xuýt sibilants /s, z, ʃ, ʒ, tʃ, dʒ/ (dishes).' },
+      { ch: 3, q: 'Allomorphs của tiền tố {in-} và {con-}', a: 'Đồng hóa theo phụ âm đầu của gốc: il-/col- trước /l/; im-/com- trước âm môi /p, b, m/; ir-/cor- trước /r/; in-/con- ở vị trí khác.' },
+      { ch: 3, q: 'Quy tắc từ loại của Compound Words', a: 'Lấy theo từ đứng thứ hai/cuối (Head-final: headstrong = N+Adj → Adj), NGOẠI TRỪ giới từ thì lấy theo từ đứng đầu (sundown = N+Prep → N).' },
+      { ch: 3, q: 'Structural Ambiguity của "unlockable"', a: 'Nghĩa 1: [un + [lock + able]] (không thể khóa được). Nghĩa 2: [[un + lock] + able] (có thể mở khóa được).' },
+      { ch: 3, q: 'Structural Ambiguity của "top hat rack"', a: 'Nghĩa 1: [[top hat] rack] (giá treo mũ chóp cao). Nghĩa 2: [top [hat rack]] (giá treo mũ đặt ở trên cùng).' },
+      { ch: 3, q: 'Back-formation (Cấu tạo ngược)', a: 'Tạo động từ mới bằng cách cắt bỏ phần trông giống hậu tố của danh từ có trước (editor → edit, television → televise).' },
+      { ch: 3, q: 'Blending (Hòa kết từ)', a: 'Ghép phần đầu của từ này với phần cuối của từ kia (smoke + fog → smog; breakfast + lunch → brunch).' },
+      { ch: 4, q: 'Structural Ambiguity (Cú pháp)', a: 'Một câu có từ 2 sơ đồ cây cú pháp khác nhau trở lên (ví dụ: "The boy saw the man with the telescope" hoặc "old men and women").' },
+      { ch: 4, q: 'Head (Từ trung tâm trong X-bar)', a: 'Thành phần bắt buộc (X) quyết định từ loại của cả ngữ đoạn XP (vd: N "mother" là Head của NP "the mother of James Whistler").' },
+      { ch: 4, q: 'Complement (Bổ ngữ trong X-bar)', a: 'Ngữ đoạn đi ngay sau Head (là sister của Head dưới nút X̄) để hoàn thiện nghĩa cho Head (vd: PP "of James Whistler").' },
+      { ch: 4, q: 'Specifier (Từ chỉ định trong X-bar)', a: 'Thành phần đứng trước X̄ (là sister của X̄ dưới nút XP) giúp xác định ngữ đoạn (vd: Determiner "the" trong "the mother").' },
+      { ch: 4, q: 'Immediately Dominate (Thống trị trực tiếp)', a: 'Nút A nằm ngay phía trên nút B một bậc trên cây cú pháp. Subject là NP bị S thống trị trực tiếp (S → NP VP).' },
+      { ch: 4, q: 'Complementizer Phrase (CP → C S)', a: 'Mệnh đề phụ nhúng sau từ nối Complementizer C (that, if, whether). Quy tắc: VP → V CP và CP → C S.' },
+      { ch: 4, q: 'Constituency Tests (Phép thử thành tố)', a: 'Các cách kiểm tra một nhóm từ có tạo thành ngữ đoạn (constituent) hay không: Replacement (thay bằng đại từ), Movement (đảo lên đầu), Stand-alone (trả lời câu hỏi).' },
+      { ch: 5, q: 'Gradable vs. Complementary Antonyms', a: 'Gradable có mức độ trung gian (hot/cold, big/small); Complementary loại trừ tuyệt đối, phủ định từ này là từ kia (alive/dead, pass/fail).' },
+      { ch: 5, q: 'Relational (Converse) Antonyms', a: 'Cặp từ trái nghĩa đối ứng hai chiều trong cùng một quan hệ (buy/sell, employer/employee, above/below).' },
+      { ch: 5, q: 'Hyponymy (Quan hệ Bao nghĩa)', a: 'Từ hạ vị (hyponym: rose, dog) nằm trong phạm vi nghĩa của từ thượng vị (hypernym/superordinate: flower, animal).' },
+      { ch: 5, q: 'Homonymy vs. Polysemy', a: 'Homonymy: đồng âm/tự nhưng khác nguồn gốc, nghĩa không liên quan (bank bờ sông vs. ngân hàng). Polysemy: một từ đa nghĩa có liên hệ nét nghĩa (head).' },
+      { ch: 5, q: 'Agent vs. Experiencer (Theta Roles)', a: 'Agent là tác thể chủ động thực hiện hành động; Experiencer là thực thể tiếp nhận cảm xúc, tri giác (nhìn, nghe, cảm thấy).' },
+      { ch: 5, q: 'Theme / Patient (Theta Role)', a: 'Đối thể chịu sự tác động trực tiếp của hành động hoặc bị di chuyển vị trí (ví dụ: "the ball" trong "The boy kicked the ball").' },
+      { ch: 5, q: 'Cách đếm số Predicates trong câu', a: 'Mọi V, Adj, N, P biểu thị thuộc tính/quan hệ đều là 1 predicate. Câu "A beautiful, young woman entered the gym" có 5 predicates.' },
+      { ch: 5, q: 'Entailment (Kéo theo ngữ nghĩa)', a: 'Quan hệ một chiều: Nếu câu A đúng thì câu B bắt buộc đúng ("John killed the wasp" entails "The wasp died").' },
+      { ch: 5, q: 'Paraphrase (Phỏng nghĩa)', a: 'Hai câu có cùng điều kiện chân trị (kéo theo hai chiều), thường khác cấu trúc cú pháp (câu chủ động vs. câu bị động).' },
+      { ch: 5, q: 'Tautology vs. Contradiction', a: 'Tautology (câu hiển nhiên đúng do nghĩa từ: "A square has four sides"); Contradiction (câu mâu thuẫn luôn sai).' },
+      { ch: 6, q: 'Deixis (Biểu thức trực chỉ)', a: 'Từ ngữ phụ thuộc hoàn toàn vào ngữ cảnh phát ngôn để xác định sở chỉ: Person (I, you), Spatial (here, there), Temporal (now, tomorrow).' },
+      { ch: 6, q: 'Presupposition (Tiền giả định)', a: 'Điều kiện nền tảng được mặc định là đúng trước khi nói, vẫn giữ nguyên khi phủ định câu (Constancy under negation).' },
+      { ch: 6, q: 'Locutionary vs. Illocutionary Act', a: 'Locutionary: hành vi phát ra câu nói có nghĩa; Illocutionary: mục đích/lực tại lời của người nói (hứa, mời, yêu cầu, cảnh báo).' },
+      { ch: 6, q: 'Perlocutionary Act', a: 'Hành vi mượn lời: Tác động hoặc phản ứng thực tế xảy ra ở người nghe sau khi tiếp nhận phát ngôn.' },
+      { ch: 6, q: 'Performative Verb (Động từ ngữ vi)', a: 'Động từ thực hiện chính hành động đó ngay khi phát ngôn ở ngôi thứ nhất hiện tại đơn (I apologize, I promise, I pronounce you husband and wife).' },
+      { ch: 6, q: 'Grice’s Maxim of Quantity', a: 'Phương châm về Lượng: Cung cấp thông tin vừa đủ đáp ứng mục đích giao tiếp, không thiếu cũng không dư thừa.' },
+      { ch: 6, q: 'Grice’s Maxim of Quality', a: 'Phương châm về Chất: Không nói điều mình tin là sai hoặc thiếu bằng chứng xác thực.' },
+      { ch: 6, q: 'Grice’s Maxim of Relation', a: 'Phương châm về Quan hệ: Nói đúng trọng tâm, liên quan trực tiếp đến chủ đề cuộc hội thoại.' },
+      { ch: 6, q: 'Grice’s Maxim of Manner', a: 'Phương châm về Cách thức: Trình bày rõ ràng, ngắn gọn, trật tự, tránh tối nghĩa và mơ hồ.' },
+      { ch: 6, q: 'Conversational Implicature (Hàm ý hội thoại)', a: 'Ý nghĩa ngầm ẩn được người nghe suy luận ra khi người nói cố tình vi phạm (flouting) một trong bốn phương châm của Grice.' }
+    ];
+
+    state.fcList = [...FLASHCARDS];
+
+    function filterFlashcards() {
+      const val = document.getElementById('fcChapterFilter').value;
+      state.fcFilter = val;
+      state.fcList = val === 'all' ? [...FLASHCARDS] : FLASHCARDS.filter(c => String(c.ch) === val);
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function shuffleFlashcards() {
+      state.fcList.sort(() => Math.random() - 0.5);
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcards();
+      showToast('Đã xáo trộn bộ Flashcards!', '🔀');
+    }
+
+    function setFlashcardMode(mode) {
+      state.fcMode = mode;
+      document.querySelectorAll('.fc-mode-btn').forEach(b => {
+        const active = b.id === `fcMode-${mode}`;
+        b.className = active
+          ? 'fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF7EB6] text-slate-950'
+          : 'fc-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold academia-subtle';
+      });
+      renderFlashcards();
+    }
+
+    function renderFlashcards() {
+      const stage = document.getElementById('flashcardStage');
+      const list = state.fcList;
+      if (!list.length) return;
+      const card = list[state.fcIndex % list.length];
+
+      if (state.fcMode === 'list') {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1">
+            ${list.map((c, idx) => `
+              <div class="academia-subtle p-4 rounded-xl space-y-1.5">
+                <div class="flex justify-between text-[11px] font-mono text-[#FF7EB6]">
+                  <span>#${idx + 1} • Chương ${c.ch}</span>
+                </div>
+                <div class="font-bold text-sm">${c.q}</div>
+                <p class="text-xs text-muted-theme leading-relaxed">${c.a}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.fcMode === 'quiz') {
+        const distractors = FLASHCARDS.filter(c => c.q !== card.q).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [card, ...distractors].sort(() => Math.random() - 0.5);
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="flex justify-between text-xs text-muted-theme font-mono">
+              <span>Thẻ ${state.fcIndex + 1} / ${list.length} • Chương ${card.ch}</span>
+              <span>Chế độ Trắc nghiệm</span>
+            </div>
+            <div class="academia-subtle p-6 rounded-2xl text-center">
+              <div class="text-xs uppercase text-[#FF7EB6] font-mono mb-2">Thuật ngữ cần chọn định nghĩa:</div>
+              <h3 class="font-heading-serif text-2xl font-bold">${card.q}</h3>
+            </div>
+            <div class="space-y-2.5">
+              ${options.map(opt => `
+                <button onclick="checkFcQuiz(this, ${opt.q === card.q})" class="w-full text-left p-3.5 rounded-xl academia-card hover:border-[#FF7EB6] text-xs sm:text-sm transition">
+                  ${opt.a}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex justify-between pt-2">
+              <button onclick="nextFc(-1)" class="px-4 py-2 rounded-xl academia-subtle text-xs font-semibold">← Thẻ trước</button>
+              <button onclick="nextFc(1)" class="px-4 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 text-xs font-bold">Thẻ tiếp theo →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.fcMode === 'type') {
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="text-xs text-muted-theme font-mono">Thẻ ${state.fcIndex + 1} / ${list.length} • Chương ${card.ch}</div>
+            <div class="academia-subtle p-6 rounded-2xl">
+              <div class="text-xs uppercase text-cyan-400 font-mono mb-2">Định nghĩa / Nội dung:</div>
+              <p class="text-sm sm:text-base leading-relaxed">${card.a}</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="fcTypeInput" type="text" placeholder="Gõ tên thuật ngữ tiếng Anh tương ứng..." class="flex-1 px-4 py-2.5 rounded-xl academia-subtle text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#FF7EB6]" onkeydown="if(event.key==='Enter') checkFcType()" />
+              <button onclick="checkFcType()" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Kiểm tra</button>
+            </div>
+            <div id="fcTypeFeedback" class="text-xs font-semibold"></div>
+            <div class="flex justify-between pt-2">
+              <button onclick="nextFc(-1)" class="px-4 py-2 rounded-xl academia-subtle text-xs font-semibold">← Thẻ trước</button>
+              <button onclick="nextFc(1)" class="px-4 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 text-xs font-bold">Thẻ tiếp theo →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Default: 3D Flip Card Mode
+      stage.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex justify-between items-center text-xs text-muted-theme font-mono">
+            <span>Thẻ ${state.fcIndex + 1} / ${list.length} • Chương ${card.ch}</span>
+            <span>Nhấn vào thẻ để lật mặt sau</span>
+          </div>
+
+          <div onclick="flipCard()" class="perspective-1000 cursor-pointer h-64 sm:h-72">
+            <div id="fcCardInner" class="relative w-full h-full transform-style-3d ${state.fcFlipped ? 'rotate-y-180' : ''}">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden academia-subtle rounded-2xl p-6 flex flex-col items-center justify-center text-center border-2 border-[#FF7EB6]/40">
+                <span class="text-xs font-mono uppercase tracking-widest text-[#FF7EB6] mb-3">Thuật ngữ • Chương ${card.ch}</span>
+                <h3 class="font-heading-serif text-2xl sm:text-3xl font-bold">${card.q}</h3>
+                <span class="text-xs text-muted-theme mt-4">↻ Nhấn để xem giải thích</span>
+              </div>
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 academia-card rounded-2xl p-6 flex flex-col items-center justify-center text-center border-2 border-cyan-400/50">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">Giải thích Học thuật</span>
+                <p class="text-sm sm:text-base leading-relaxed">${card.a}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="nextFc(-1)" class="px-4 py-2.5 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs font-bold">← Thẻ trước</button>
+            <button onclick="flipCard()" class="px-5 py-2.5 rounded-xl academia-card border-[#FF7EB6] text-xs font-bold text-[#FF7EB6]">🔄 Lật thẻ</button>
+            <button onclick="nextFc(1)" class="px-4 py-2.5 rounded-xl bg-[#FF7EB6] text-slate-950 text-xs font-bold">Thẻ tiếp →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      const el = document.getElementById('fcCardInner');
+      if (el) el.classList.toggle('rotate-y-180', state.fcFlipped);
+    }
+
+    function nextFc(delta) {
+      state.fcIndex = (state.fcIndex + delta + state.fcList.length) % state.fcList.length;
+      state.fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function checkFcQuiz(btn, isCorrect) {
+      if (isCorrect) {
+        btn.classList.add('border-emerald-400', 'bg-emerald-500/15');
+        addXp(5, 'Trả lời đúng Flashcard');
+      } else {
+        btn.classList.add('border-rose-500', 'bg-rose-500/15');
+      }
+    }
+
+    function checkFcType() {
+      const card = state.fcList[state.fcIndex % state.fcList.length];
+      const val = document.getElementById('fcTypeInput').value.trim().toLowerCase();
+      const fb = document.getElementById('fcTypeFeedback');
+      const target = card.q.toLowerCase();
+      if (val.length >= 3 && (target.includes(val) || val.includes(target.split(' ')[0]))) {
+        fb.className = 'text-xs font-bold text-emerald-400';
+        fb.textContent = `✓ Chính xác! Thuật ngữ đầy đủ là: ${card.q}`;
+        addXp(10, 'Gõ chuẩn thuật ngữ Flashcard');
+      } else {
+        fb.className = 'text-xs font-bold text-rose-400';
+        fb.textContent = `✗ Đáp án đúng là: ${card.q}`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. 3 XP MINIGAMES ENGINE
+    // -------------------------------------------------------------------------
+    const MINIGAME_DATA = {
+      allomorph: [
+        { q: 'Biến thể phát âm của hình vị số nhiều {-s} trong từ "dishes" /dɪʃɪz/ là gì?', opts: ['[-s]', '[-z]', '[-əz] / [-ɪz]', '[-t]'], ans: 2, exp: 'Âm cuối /ʃ/ là âm xuýt (sibilant) nên nhận biến thể [-əz] / [-ɪz].' },
+        { q: 'Khi tiền tố phủ định {in-} kết hợp với gốc từ "legal", biến thể hình vị nào xuất hiện?', opts: ['in- (inlegal)', 'il- (illegal)', 'im- (imlegal)', 'ir- (irlegal)'], ans: 1, exp: 'Quy tắc đồng hóa: {in-} biến thành il- trước âm bên /l/.' },
+        { q: 'Biến thể phát âm của hình vị số nhiều {-s} trong từ "songs" /sɒŋz/ là gì?', opts: ['[-s]', '[-z]', '[-əz]', '[-ŋs]'], ans: 1, exp: 'Âm mũi ngạc mềm /ŋ/ là âm hữu thanh không xuýt nên nhận biến thể [-z].' },
+        { q: 'Tiền tố {con-} trong từ "compose" biến đổi thành "com-" do quy tắc gì?', opts: ['Đồng hóa trước âm môi /p, b, m/', 'Đồng hóa trước âm xuýt', 'Đồng hóa trước nguyên âm', 'Đảo vị trí âm'], ans: 0, exp: '{con-} biến thành com- trước các phụ âm môi /p, b, m/.' }
+      ],
+      compound: [
+        { q: 'Từ ghép "sundown" (sun [N] + down [Prep]) thuộc từ loại nào?', opts: ['Preposition', 'Adjective', 'Noun', 'Verb'], ans: 2, exp: 'Ngoại lệ giới từ: Khi từ đứng sau là Preposition (down), từ loại của từ ghép lấy theo từ đứng đầu (sun = Noun).' },
+        { q: 'Từ ghép "headstrong" (head [N] + strong [Adj]) thuộc từ loại nào?', opts: ['Noun', 'Adjective', 'Adverb', 'Verb'], ans: 1, exp: 'Quy tắc Head-final: Từ loại của từ ghép lấy theo từ đứng cuối cùng (strong = Adjective).' },
+        { q: 'Từ "televise" được tạo ra từ danh từ "television" bằng phương thức nào?', opts: ['Blending', 'Clipping', 'Back-formation', 'Acronym'], ans: 2, exp: 'Back-formation (Cấu tạo ngược): Cắt bỏ hậu tố -ion của danh từ có trước để tạo động từ.' },
+        { q: 'Từ "smog" (smoke + fog) được hình thành theo phương thức nào?', opts: ['Compounding', 'Blending', 'Coinage', 'Conversion'], ans: 1, exp: 'Blending (Hòa kết từ): Ghép phần đầu sm- của smoke và phần cuối -og của fog.' }
+      ],
+      syntaxprag: [
+        { q: 'Trong ngữ danh từ "the mother of James Whistler", cụm "of James Whistler" đóng vai trò gì?', opts: ['Specifier', 'Head', 'Complement', 'Adjunct'], ans: 2, exp: 'PP "of James Whistler" đi ngay sau danh từ trung tâm (Head) "mother" để hoàn thiện nghĩa nên là Complement.' },
+        { q: 'Trong câu "The little boy said that his mother bought a new car", từ "that" thuộc phạm trù nào?', opts: ['Demonstrative Determiner (Det)', 'Complementizer (C)', 'Relative Pronoun', 'Preposition (P)'], ans: 1, exp: '"that" nối động từ chính "said" với mệnh đề bổ ngữ (CP → C S) nên là Complementizer (C).' },
+        { q: 'Hỏi: "Do you like my new dress?" — Đáp: "Well, the color is very bright." Người đáp đã cố tình vi phạm phương châm nào của Grice?', opts: ['Maxim of Quality', 'Maxim of Relation (Relevance)', 'Maxim of Manner', 'Maxim of Quantity'], ans: 1, exp: 'Cố tình lảng sang nhận xét màu sắc để tránh đánh giá chiếc váy (vi phạm Maxim of Relation tạo hàm ý chê).' },
+        { q: 'Phát ngôn "I now pronounce you husband and wife" thuộc loại hành vi ngôn từ nào?', opts: ['Locutionary only', 'Performative / Illocutionary Act', 'Perlocutionary only', 'Constative'], ans: 1, exp: 'Động từ ngữ vi (Performative verb) "pronounce" thực hiện trực tiếp hành động tuyên bố hôn nhân ngay khi nói.' }
+      ]
+    };
+
+    function selectMinigame(key) {
+      state.activeMinigame = key;
+      state.mgIndex = 0;
+      state.mgScore = 0;
+      ['allomorph', 'compound', 'syntaxprag'].forEach(k => {
+        const btn = document.getElementById(`mgTab-${k}`);
+        btn.className = k === key
+          ? 'academia-card rounded-2xl p-4 text-left border-2 border-[#FF7EB6] transition'
+          : 'academia-card rounded-2xl p-4 text-left border border-theme transition opacity-80 hover:opacity-100';
+      });
+      renderMinigame();
+    }
+
+    function renderMinigame() {
+      const arena = document.getElementById('minigameArena');
+      const questions = MINIGAME_DATA[state.activeMinigame];
+      if (state.mgIndex >= questions.length) {
+        arena.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-4xl">🏆</div>
+            <h3 class="font-heading-serif text-2xl font-bold">Hoàn thành Vòng Đấu!</h3>
+            <p class="text-sm text-muted-theme">Bạn trả lời đúng <strong class="text-[#FF7EB6]">${state.mgScore} / ${questions.length}</strong> câu hỏi.</p>
+            <button onclick="selectMinigame('${state.activeMinigame}')" class="px-5 py-2.5 rounded-xl bg-[#FF7EB6] text-slate-950 font-bold text-xs">Chơi lại vòng này</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = questions[state.mgIndex];
+      arena.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex justify-between text-xs font-mono text-muted-theme">
+            <span>Câu ${state.mgIndex + 1} / ${questions.length}</span>
+            <span>Điểm vòng này: ${state.mgScore}</span>
+          </div>
+          <h3 class="font-heading-serif text-xl font-bold">${item.q}</h3>
+          <div class="space-y-2.5" id="mgOptionsBox">
+            ${item.opts.map((opt, idx) => `
+              <button onclick="answerMinigame(${idx})" class="mg-opt-btn w-full text-left p-3.5 rounded-xl academia-subtle hover:border-[#FF7EB6] text-xs sm:text-sm font-medium transition">
+                ${String.fromCharCode(65 + idx)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="mgExplanation" class="hidden p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs sm:text-sm"></div>
+          <div class="flex justify-end">
+            <button id="mgNextBtn" onclick="nextMinigameQ()" class="hidden px-4 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 font-bold text-xs">Câu tiếp theo →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerMinigame(chosenIdx) {
+      const questions = MINIGAME_DATA[state.activeMinigame];
+      const item = questions[state.mgIndex];
+      const btns = document.querySelectorAll('.mg-opt-btn');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('border-emerald-400', 'bg-emerald-500/15', 'font-bold');
+        else if (i === chosenIdx) b.classList.add('border-rose-500', 'bg-rose-500/15');
+      });
+
+      if (chosenIdx === item.ans) {
+        state.mgScore++;
+        addXp(15, 'Chinh phục thử thách Minigame');
+      }
+      const exp = document.getElementById('mgExplanation');
+      exp.innerHTML = `<strong>Giải thích:</strong> ${item.exp}`;
+      exp.classList.remove('hidden');
+      document.getElementById('mgNextBtn').classList.remove('hidden');
+    }
+
+    function nextMinigameQ() {
+      state.mgIndex++;
+      renderMinigame();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. EXAM SIMULATION MODULE (3-STEP WORKFLOW: SELECT -> RUN -> RESULT)
+    // -------------------------------------------------------------------------
+    const EXAM_BANK = Array.from({ length: 10 }, (_, idx) => {
+      const id = idx + 1;
+      const titles = [
+        'Đề 01: Tổng hợp Toàn diện 6 Chương (Chuẩn Đề Thi Cuối Kỳ)',
+        'Đề 02: Chuyên sâu Hình thái học (Morphology & Allomorphs)',
+        'Đề 03: Chuyên sâu Cú pháp học (X-bar, Dominate & CP → C S)',
+        'Đề 04: Ngữ âm & Âm vị học (44 IPA, Minimal Pairs & Phonological Rules)',
+        'Đề 05: Ngữ nghĩa học (Theta Roles, Lexical Relations & Predicates)',
+        'Đề 06: Ngữ dụng học (Speech Acts, Presupposition & Grice’s Maxims)',
+        'Đề 07: Bản chất Ngôn ngữ & Lý thuyết Saussure - Chomsky',
+        'Đề 08: Phân tích Cấu trúc Từ Phức tạp & Từ Ghép (Compounds)',
+        'Đề 09: Mơ hồ Cấu trúc & Quy tắc Viết lại Ngữ đoạn (PSR)',
+        'Đề 10: Đề Thi Thử Tổng Hợp Nâng Cao (50 phút quy đổi)'
+      ];
+
+      // Curated high-yield exam questions rotated & tailored per exam
+      const pool = [
+        {
+          q: 'According to Ferdinand de Saussure, the "signifier" of a linguistic sign refers to:',
+          opts: ['The mental concept associated with a word', 'The sound image or physical form of the word', 'The physical object in the real world', 'The grammatical category of the word'],
+          ans: 1,
+          exp: 'Signifier (Cái biểu đạt) là hình ảnh âm thanh/hình thức vật lý, còn Signified (Cái được biểu đạt) là khái niệm tinh thần.'
+        },
+        {
+          q: 'Which of the following is a VOICED VELAR NASAL consonant in English?',
+          opts: ['/n/', '/m/', '/ŋ/', '/g/'],
+          ans: 2,
+          exp: '/ŋ/ (như trong "sing") là phụ âm mũi (nasal), cấu âm ở ngạc mềm (velar) và hữu thanh (voiced).'
+        },
+        {
+          q: 'How many morphemes are there in the word "unenlivened"?',
+          opts: ['3 morphemes', '4 morphemes', '5 morphemes', '6 morphemes'],
+          ans: 2,
+          exp: '"unenlivened" gồm 5 hình vị: un- + en- + live + -en + -ed.'
+        },
+        {
+          q: 'What is the lexical category (part of speech) of the compound word "sundown"?',
+          opts: ['Preposition', 'Adjective', 'Noun', 'Adverb'],
+          ans: 2,
+          exp: 'Ngoại lệ giới từ của từ ghép: Khi từ đứng sau là giới từ (down), từ loại của từ ghép lấy theo từ đứng đầu (sun = Noun).'
+        },
+        {
+          q: 'Which allomorph of the negative prefix {in-} appears before bilabial consonants /p, b, m/?',
+          opts: ['il-', 'ir-', 'im-', 'in-'],
+          ans: 2,
+          exp: '{in-} đồng hóa thành im- trước các âm môi /p, b, m/ (ví dụ: impossible, imbalance, immature).'
+        },
+        {
+          q: 'In the noun phrase "the mother of James Whistler", what is the syntactic function of "of James Whistler"?',
+          opts: ['Specifier', 'Head', 'Complement', 'Subject'],
+          ans: 2,
+          exp: 'PP "of James Whistler" đi ngay sau Head "mother" để bổ sung nghĩa bắt buộc nên gọi là Complement.'
+        },
+        {
+          q: 'In the sentence "The little boy said that his mother bought a new car", the word "that" is a(n):',
+          opts: ['Demonstrative determiner', 'Complementizer (C)', 'Preposition (P)', 'Auxiliary verb (Aux)'],
+          ans: 1,
+          exp: '"that" mở đầu mệnh đề bổ ngữ nhúng (CP → C S) đi sau động từ "said" nên là Complementizer (C).'
+        },
+        {
+          q: 'On a phrase structure tree, the Subject NP is immediately dominated by which node?',
+          opts: ['VP', 'S', 'PP', 'CP'],
+          ans: 1,
+          exp: 'Theo quy tắc S → NP VP, chủ ngữ (Subject NP) là nút bị S thống trị trực tiếp (immediately dominated).'
+        },
+        {
+          q: 'How many semantic predicates are there in the sentence: "A beautiful, young woman entered the gym"?',
+          opts: ['1 predicate', '2 predicates', '4 predicates', '5 predicates'],
+          ans: 3,
+          exp: 'Mọi Adj, N, V đều là vị từ: beautiful (1), young (2), woman (3), entered (4), gym (5) → 5 predicates.'
+        },
+        {
+          q: 'Which Gricean Maxim is flouted when someone spells out "I-C-E C-R-E-A-M" in front of a toddler?',
+          opts: ['Maxim of Quality', 'Maxim of Quantity', 'Maxim of Manner', 'Maxim of Relation'],
+          ans: 2,
+          exp: 'Đánh vần từng chữ cái để tránh trẻ nhỏ hiểu là cố tình trình bày thiếu rõ ràng, vi phạm Maxim of Manner.'
+        }
+      ];
+
+      // Rotate questions slightly per exam ID for variety
+      const rotated = pool.map((_, i) => pool[(i + idx) % pool.length]);
+      return { id, title: titles[idx], durationMin: 15, questions: rotated };
+    });
+
+    function renderExamModule() {
+      const container = document.getElementById('examContainer');
+
+      // STEP 1: SELECT EXAM
+      if (state.examStep === 'select') {
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="border-b border-theme pb-4">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#FF7EB6]">Step 1 of 3 • Examination Hall</span>
+              <h2 class="font-heading-serif text-2xl sm:text-3xl font-bold mt-1">Ngân Hàng 10 Đề Thi Thử Dẫn Luận Ngôn Ngữ Học</h2>
+              <p class="text-xs sm:text-sm text-muted-theme mt-1">Chọn một đề thi bên dưới, nhấn <strong>Bắt đầu làm bài</strong> để kích hoạt đồng hồ đếm ngược chuẩn phòng thi, sau đó nộp bài để xem chấm điểm và giải thích chi tiết từng câu.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${EXAM_BANK.map(ex => `
+                <div class="academia-subtle p-4 rounded-2xl flex items-center justify-between gap-3 hover:border-[#FF7EB6] transition">
+                  <div>
+                    <div class="text-xs font-mono text-[#FF7EB6]">ĐỀ THI SỐ ${String(ex.id).padStart(2, '0')} • 10 Câu • ${ex.durationMin} Phút</div>
+                    <div class="font-bold text-sm mt-1">${ex.title}</div>
+                  </div>
+                  <button onclick="startExam(${ex.id})" class="px-4 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 font-bold text-xs shrink-0 hover:opacity-90">
+                    Bắt đầu →
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const exam = EXAM_BANK.find(e => e.id === state.selectedExamId) || EXAM_BANK[0];
+
+      // STEP 2: RUNNING EXAM WITH COUNTDOWN
+      if (state.examStep === 'running') {
+        const mins = String(Math.floor(state.examTimerSec / 60)).padStart(2, '0');
+        const secs = String(state.examTimerSec % 60).padStart(2, '0');
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div class="sticky top-28 z-20 academia-subtle p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 border-[#FF7EB6]">
+              <div>
+                <div class="text-xs font-mono text-[#FF7EB6]">Step 2 of 3 • Đang làm bài thi</div>
+                <h3 class="font-bold text-sm sm:text-base">${exam.title}</h3>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 font-mono font-bold text-rose-400 text-sm">
+                  ⏱ <span id="examClockText">${mins}:${secs}</span>
+                </div>
+                <button onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:opacity-95">
+                  Nộp bài & Chấm điểm
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${exam.questions.map((q, qIdx) => `
+                <div class="academia-subtle p-4 sm:p-5 rounded-2xl space-y-3">
+                  <div class="font-bold text-sm sm:text-base">Câu ${qIdx + 1}. ${q.q}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${q.opts.map((opt, oIdx) => {
+                      const checked = state.examAnswers[qIdx] === oIdx;
+                      return `
+                        <button onclick="selectExamAnswer(${qIdx}, ${oIdx})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition ${checked ? 'academia-card border-2 border-[#FF7EB6] font-bold' : 'academia-card border-theme hover:border-[#FF7EB6]/60'}">
+                          <span class="font-mono text-[#FF7EB6] mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex justify-between pt-2">
+              <button onclick="cancelExam()" class="px-4 py-2 rounded-xl academia-subtle text-xs font-semibold">← Thoát về danh sách đề</button>
+              <button onclick="submitExam()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Nộp bài thi</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 3: RESULT & DETAILED EXPLANATIONS
+      let correctCount = 0;
+      exam.questions.forEach((q, i) => {
+        if (state.examAnswers[i] === q.ans) correctCount++;
+      });
+      const score10 = ((correctCount / exam.questions.length) * 10).toFixed(1);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="academia-subtle p-6 rounded-2xl text-center space-y-2 border-2 border-emerald-400/50">
+            <div class="text-xs font-mono uppercase text-emerald-400">Step 3 of 3 • Kết quả & Đáp án chi tiết</div>
+            <h2 class="font-heading-serif text-3xl font-bold">Điểm số: <span class="text-[#FF7EB6]">${score10} / 10</span></h2>
+            <p class="text-xs sm:text-sm text-muted-theme">Bạn trả lời đúng <strong>${correctCount} / ${exam.questions.length}</strong> câu trong ${exam.title}.</p>
+            <div class="pt-2 flex justify-center gap-3">
+              <button onclick="startExam(${exam.id})" class="px-4 py-2 rounded-xl academia-card border-[#FF7EB6] text-xs font-bold text-[#FF7EB6]">Làm lại đề này</button>
+              <button onclick="cancelExam()" class="px-4 py-2 rounded-xl bg-[#FF7EB6] text-slate-950 text-xs font-bold">Chọn đề khác</button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${exam.questions.map((q, i) => {
+              const userAns = state.examAnswers[i];
+              const isOk = userAns === q.ans;
+              return `
+                <div class="academia-subtle p-4 sm:p-5 rounded-2xl border-l-4 ${isOk ? 'border-l-emerald-400' : 'border-l-rose-500'} space-y-2">
+                  <div class="flex justify-between items-start gap-2">
+                    <div class="font-bold text-sm">Câu ${i + 1}. ${q.q}</div>
+                    <span class="text-xs font-mono px-2 py-0.5 rounded ${isOk ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">
+                      ${isOk ? '✓ Đúng' : '✗ Sai'}
+                    </span>
+                  </div>
+                  <div class="text-xs space-y-1">
+                    <div>Bạn chọn: <strong class="${isOk ? 'text-emerald-400' : 'text-rose-400'}">${userAns !== undefined ? String.fromCharCode(65 + userAns) + '. ' + q.opts[userAns] : 'Chưa chọn'}</strong></div>
+                    <div>Đáp án chuẩn: <strong class="text-emerald-400">${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</strong></div>
+                  </div>
+                  <div class="p-3 rounded-xl academia-card text-xs text-muted-theme">
+                    <strong class="text-cyan-400">Giải thích học thuật:</strong> ${q.exp}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startExam(examId) {
+      clearInterval(state.examInterval);
+      state.selectedExamId = examId;
+      state.examAnswers = {};
+      state.examTimerSec = 15 * 60;
+      state.examStep = 'running';
+      renderExamModule();
+
+      state.examInterval = setInterval(() => {
+        state.examTimerSec--;
+        const clockEl = document.getElementById('examClockText');
+        if (clockEl) {
+          const m = String(Math.floor(Math.max(0, state.examTimerSec) / 60)).padStart(2, '0');
+          const s = String(Math.max(0, state.examTimerSec) % 60).padStart(2, '0');
+          clockEl.textContent = `${m}:${s}`;
+        }
+        if (state.examTimerSec <= 0) {
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function selectExamAnswer(qIdx, oIdx) {
+      state.examAnswers[qIdx] = oIdx;
+      renderExamModule();
+    }
+
+    function submitExam() {
+      clearInterval(state.examInterval);
+      state.examStep = 'result';
+      const exam = EXAM_BANK.find(e => e.id === state.selectedExamId) || EXAM_BANK[0];
+      let correct = 0;
+      exam.questions.forEach((q, i) => { if (state.examAnswers[i] === q.ans) correct++; });
+      addXp(correct * 10, `Hoàn thành Đề thi số ${exam.id}`);
+      renderExamModule();
+    }
+
+    function cancelExam() {
+      clearInterval(state.examInterval);
+      state.examStep = 'select';
+      renderExamModule();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. INITIALIZE APPLICATION ON WINDOW LOAD
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      document.getElementById('headerXpDisplay').textContent = `${state.xp} XP`;
+      renderCurriculum();
+      initPhoneticsLab();
+      initMorphemePresets();
+      initSyntaxPresets();
+      switchTab('curriculum');
+    };
+  </script>
+</body>
+</html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
